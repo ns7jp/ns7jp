@@ -6,6 +6,32 @@
 
 一次受付の文面は、架空の利用者とのやり取りを収めた[模擬チケット](./helpdesk-intake.md)で確認できます。以下は、その題材に関連する Windows のアクセス試験と、Web の入口に接続できない場合の実習を含む記録です。
 
+## 個人プロジェクト server-monitor
+
+社内向けの監視画面を想定して、Linux 上でアプリを動かし、数値とログから状態を調べ、停止後に利用者が再びアクセスできるかを確かめる個人ラボです。コード・構成・自動テスト・手順書の作成に AI を利用しています。[アプリのコード](https://github.com/ns7jp/server/blob/main/app.py) ／ [AI 支援の内訳](./ai-usage.md)
+
+**本人が経験した確認作業**　9月の個人 VM では、AI の案内に沿ってアプリを止め、Prometheus と Grafana で収集状態が「稼働 → 停止 → 稼働」と変わるのを確かめました。11月には、アプリが正常表示でも、入口の Nginx が停止するとページが開けないことを経験しました。Nginx を再開しても最初は応答がなく、利用者が通る同じ入口で HTTP 200 とコマンドの正常終了を確認しました。問い合わせを引き継ぐときも、どの入口で何を試し、どの結果で復旧と判断したかを伝えるために活かしたい経験です。[9月の監視画面と操作](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-lab-base01-monitoring-practice.md) ／ [11月の操作と本人の説明](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-06-nginx-guided-recovery.md)
+
+### コードと設計で扱ったこと
+
+| 対象 | 実装と確認範囲 |
+| --- | --- |
+| 構築の自動化 | Linux の監視構成を Ansible の6ロール（common、docker、nginx、app、monitoring、backup）で配備します。パッケージ管理は apt／dnf、ファイアウォールは UFW／firewalld を OS 系統に応じて切り替えます。GitHub Actions は Ubuntu コンテナに common、docker、nginx、monitoring の4ロールを適用し、Molecule で再適用時の変更0件と設定結果を確認しました。[配備コード](https://github.com/ns7jp/server/blob/main/ansible/playbooks/site.yml) ／ [OS ごとの構成](https://github.com/ns7jp/server/blob/main/docs/project-reference.md) ／ [4ロールの試験](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-17-molecule.md) |
+| 数値・ログ・サービス品質 | Prometheus が node-exporter から Linux の数値を収集し、Alloy が送るログを Loki に保存して Grafana から参照します。ログの保存期間は30日に設定。ラボの品質目標（SLO）は、30日間の可用性99.5%、28日のうち99%の時間で応答時間の95パーセンタイルが500ミリ秒未満、障害から通知到達まで2分以内です。長期間の達成状況は未測定です。[監視構成](https://github.com/ns7jp/server/blob/main/docs/architecture.md) ／ [ログ保存設定](https://github.com/ns7jp/server/blob/main/deploy/loki/loki-config.yml) ／ [品質目標と測定範囲](https://github.com/ns7jp/server/blob/main/docs/slo.md) |
+| アクセス制御 | 画面と JSON API には Basic 認証、監視値を返す `/metrics` には専用の Bearer トークンを使います。生存確認用の `/healthz` は認証なしで状態だけを返します。アプリコンテナは一般ユーザーで動かし、ログ収集用の Docker API プロキシは対象 API の GET／HEAD だけを許可する設定です。CI では GET 成功と POST 拒否を確認しました。[セキュリティ設計と確認項目](https://github.com/ns7jp/server/blob/main/docs/security.md) |
+
+### 過去の CI・WSL2・AI 支援環境の記録
+
+| 実行環境 | 何を試し、どこまで確認したか |
+| --- | --- |
+| GitHub Actions の一時 Ubuntu 24.04（8月22日） | Docker 導入済みの環境に Ansible を2回適用し、2回目の変更は0件。10サービスと通知受け口を起動し、自動復旧、ローカル通知、3ボリュームのバックアップと同一ホストへの復元など、一連の試験は23項目すべて合格しました。アプリのプロセス停止から HTTP 応答復帰までの実測は1秒です。[対象版・判定表・記録した実行ログ、端末録画、SHA-256](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-22-full-stack-e2e.md) |
+| ローカルの WSL2（8月19日）と本人の Hyper-V（9月8日） | WSL2 の記録では同じ種類の障害から HTTP 復帰まで13秒で、実行者は記載されていません。私が AI の案内で試した Hyper-V の app／nginx 構成では1回の計測で2秒でした。環境と実行回が異なります。[WSL2 のログ](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-19-D-1.md) ／ [実行者の記載範囲](https://github.com/ns7jp/server/blob/main/docs/validation-summary.md) ／ [本人の VM の画面と結果](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-lab-base01-d1-practice.md) |
+| AI 支援セッションの作業環境（8月24日） | ディスク（LVM）のオンライン拡張は5項目、Web・アプリ・DB の3層の障害切り分けは9項目、PostgreSQL 復元は7項目合格。3,142バイトのダンプに対する `pg_restore` の実行時間は0.149秒でした。通信経路の試験は6項目合格、VLAN の3項目は環境の制約で未実施です。この一連の演習を本人が手元で通した記録はありません。[ディスク](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-1.md) ／ [3層の切り分け](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-2.md) ／ [DB 復元](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-3.md) ／ [経路と VLAN](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-4.md) |
+
+CI の実行ログや asciinema で再生する端末録画は期限付きの成果物として保存されました。公開記録には対象バージョン、判定表、録画のチェックサムが残っています。8月23日には、CI が旧版への切り戻し後に稼働中の版、ファイルのハッシュ、アプリとログ収集を再確認しました。[8月22日の成果物一覧と対象版](https://github.com/ns7jp/server/blob/4a292026b569dd1a522c0f2913b4ad40aeccebe7/docs/evidence/2026-08-22-full-stack-e2e.md#pr-75-hardening後の再検証) ／ [8月23日の切り戻し試験](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-23-change-CI-GIT-ROLLBACK.md) ／ [CI の実行記録](https://github.com/ns7jp/server/actions/runs/32611251044)
+
+監視ラボのホスト障害を想定した別ホストへの復旧（D-2）、Slack への実通知、AWS の実配備、独立した管理端末・引き渡し先での受け入れ、組織 DNS、24／72時間の連続稼働、Windows／AD・winget の公開再現ラボは未検証です。[検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
+
 ## 11月の本人実習
 
 - **11/10 記録整理、KVM 上の AD とクライアント VM**　部署異動を想定し、同じユーザーで再サインインした後、新部署のファイルを読めること、旧部署の共有先を直接開くと拒否されることを確認しました。各操作の正確な実施日時は未採録です。[部署異動の検証](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証)
@@ -60,13 +86,7 @@ Hyper-V で Windows Server 評価版の AD DS を構築した際、クライア�
 
 9/9〜15 の Ansible と Git の小さな練習は、[検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)に並べています。
 
-上記9〜10月の監視・復元・D-1 は、構成を切り替えた別々の演習です。11月の本人実習は冒頭に別環境の記録として掲載しています。アラートの外部通知、AlmaLinux の新規構築と最小公開、監視全体を載せたホストの再起動後の確認・受け入れ、24 / 72 時間の稼働、別の新規 VM への復元、自力での再構築、第三者による手順確認は、**本人による実測は NOT RUN** のままです。Codex による新ラボ実行は[AI 支援の内訳](./ai-usage.md#作業の流れ)に分けて記載します。結果の正本は [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) です。
-
-## 過去の CI・WSL2・AI 支援環境の記録
-
-2026-08-22 には、監視ラボ一式（`site.yml`、対象 commit [`7622a9d`](https://github.com/ns7jp/server/commit/7622a9da974f694ae75e0173135923701be9e5a5)）を、GitHub Actions の使い捨て Ubuntu 24.04（Docker 導入済み）へ一括で適用しました。2 回目の実行で変更 0 件、11 コンテナ（監視ラボの 10 サービスと CI 用の通知受け口）の起動、ローカル通知、network / UFW、アプリ自動復旧（D-1）の RTO 1 秒、3 つのボリュームのバックアップと復元を含む [23 項目がすべて PASS](https://github.com/ns7jp/server/blob/4a292026b569dd1a522c0f2913b4ad40aeccebe7/docs/evidence/2026-08-22-full-stack-e2e.md#pr-75-hardening後の再検証)しました。
-
-2026-08-23 の [PR #77 CI](https://github.com/ns7jp/server/actions/runs/32611251044)では、候補 SHA `84e1492` の配備後、旧版 `59aa88e` へ戻し、稼働中の版番号と実行ファイルのハッシュ、app コンテナの再生成、不要ファイル除去、ローカル限定公開、Loki 取り込みまで再確認して PASS しました。これは PR ブランチ上の使い捨て Ubuntu runner での実演で、main への反映や永続ホストでの変更ではありません。Slack への実際の通知、AWS の `apply / destroy`、D-2、独立した管理端末・引き渡し先ホスト、組織 DNS、本人操作による監視全体を載せたホストの再起動後の確認、24 / 72 時間の稼働、Windows / AD・winget の公開再現ラボ（9 月に手元の Hyper-V で行った AD 構築とは別）は、まだ `NOT RUN` です。
+上記9〜10月の監視・復元・D-1 は、構成を切り替えた別々の演習です。11月の本人実習は[別環境での記録](#11月の本人実習)にまとめています。アラートの外部通知、AlmaLinux の新規構築と最小公開、監視全体を載せたホストの再起動後の確認・受け入れ、24 / 72 時間の稼働、別の新規 VM への復元、自力での再構築、第三者による手順確認は、**本人による実測は NOT RUN** のままです。Codex による新ラボ実行は[AI 支援の内訳](./ai-usage.md#作業の流れ)に分けて記載します。結果の正本は [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) です。
 
 ## 技術ごとの経験範囲
 
@@ -84,6 +104,8 @@ Hyper-V で Windows Server 評価版の AD DS を構築した際、クライア�
 | データベース | PostgreSQL（3 層構成での接続、`pg_dump` / `pg_restore`） | —（学習のみ。[3 層ラボ](https://github.com/ns7jp/server/tree/main/labs/three-tier)のコードは AI が生成したもので、復元演習の [8/24 の B-3](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-3.md) は AI 支援環境での実行のため、私の実績には数えません。自分の VM での実行は未実施） |
 
 ### インフラ / 運用
+
+Windows Server 2019 の構築・共有権限の検証、ドメインコントローラー間の役割移行、Azure Migrate のテスト移行は社内研修で経験しました。下表の Windows Server 2022 の復元・役割奪取は、個人の仮想環境で別に行った試験です。[Windows Server 2019 の研修で設定・検証した項目](./skill-sheet.md#windows-server-2019-の社内研修)
 
 | 分類 | 項目 | レベル |
 | --- | --- | --- |
