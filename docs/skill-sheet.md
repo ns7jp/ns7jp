@@ -46,6 +46,18 @@ AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証
 
 11月の本人実習は AI の案内に沿った操作で、原画像・生ログはリポジトリ未収録です。外部通知、全構成の受け入れ、長期稼働の実績には数えません。[実習状況と原記録](./practice-status.md)
 
+### Linux サーバーの社内研修
+
+2026年7月以降に受けた社内研修でのハンズオンです。設定の確認には、サーバー側の出力、監視画面、別端末でのページ表示を使いました。顧客環境でのサーバー構築は未経験です。
+
+| 演習 | 自分で行った操作と確認 |
+| --- | --- |
+| 仮想マシンとネットワーク | Hyper-V の外部仮想スイッチを物理 NIC に割り当て、第1世代の VM（メモリ 4096 MB、2 vCPU、ディスク 127 GiB）に CentOS Stream 8 を新規導入しました。nmtui と nmcli で IPv4 アドレスを固定し、接続の自動開始が有効であることを確認しました。 |
+| OS の初期設定と Web | 演習環境では教材の指定に沿って firewalld の停止・無効化と SELinux の無効化を行い、各状態を確認しました。タイムゾーンと chrony の参照 NTP サーバーを設定しました。Apache httpd 2.4 の導入後、別端末のブラウザーから HTTP（80番）でページが表示されることを確認しました。 |
+| Zabbix による監視 | 設定ファイルの変更前に日付を付けてコピーを保存しました。Zabbix 6.4 と MySQL 8.0 を組み合わせ、PHP を 7.4 系に切り替えて utf8mb4 のスキーマを取り込みました。Agent 2 と監視テンプレートを設定し、ダッシュボードで対象ホストとの疎通を確認しました。 |
+| httpd の死活監視 | シェルスクリプト（`kanshi.sh`）で httpd のプロセス数を判定し、結果をファイルに書き出しました。cron で10分ごとに実行するよう設定しました。 |
+| Ansible による構成管理 | CentOS Stream 8 で Ansible 2.9.27、Stream 9 で Ansible 7.7.0（ansible-core 2.14）を使用しました。公開鍵で接続し、Ansible の ping が `pong` を返すことを確認。Playbook で nginx の導入と自動起動を設定し、実行結果の `changed` と nginx の既定ページの表示を確認しました。 |
+
 ## 主要技術
 
 | 区分 | OS・主要技術 | 経験範囲 |
@@ -53,7 +65,7 @@ AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証
 | インフラ研修 | Windows Server 2022、Linux、Hyper-V、AD、DHCP、SSH、Apache、Zabbix、Ansible、Docker | 2026/7〜9 の研修で使用 |
 | Windows 個人学習 | Windows Server 2022、AD DS、DNS、GPO、WSUS、Windows Server バックアップ、PowerShell | 9月の構築・試験・復旧演習と、11月整理のクライアント連携・アクセス制御で使用 |
 | Linux 基本設定 | Ubuntu 24.04、AlmaLinux 9、OpenSSH、UFW、LVM、systemd-timesyncd、chrony | 固定 IP・SSH 鍵認証・時刻同期・自動更新等。chrony は Ansible で適用 |
-| コンテナ・監視 | Docker Compose、Nginx、Prometheus、Grafana、Loki、Alertmanager | 数値・ログ、部分構成での停止・手動復旧、同じ VM 内への FIRING / RESOLVED 通知を確認 |
+| コンテナ・監視 | Docker Compose、Nginx、Prometheus、Grafana、Loki、Alertmanager | 個人ラボの部分構成で数値とログを確認。AI の案内でアプリを停止し、同じ VM 内で障害通知を受け取り、手動復旧後に復旧通知を確認しました。[server-monitor の構成と試験結果](./resume-evidence.md#個人プロジェクト-server-monitor) |
 | 構成管理・版管理 | Ansible、Git | 基礎設定の適用・変更予測と、Git のブランチ・履歴・競合を練習。個人の Ubuntu VM で AI が示した Ansible の手順を実行し、同じ状態での再実行は変更0件、手動で変えたファイルは再実行で元の内容に戻ることを確認。[ファイル管理を自動化した実習](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-lab-base01-ansible-intro-practice.md) |
 | 職業訓練・学習作品 | Python、Flask、PHP、MySQL、HTML / CSS / JavaScript | 2025/10〜2026/01 の職業訓練で使用。Python の定型文管理アプリでは、保存した日本語の文面を UTF-8 と CP932 のファイルから読み込むテスト例を公開。作品のコード・テストの作成と修正に AI の支援を利用。[文字コード別の単体テスト](https://github.com/ns7jp/works/blob/main/tests/test_teikei_kanri.py) |
 

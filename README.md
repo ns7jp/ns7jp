@@ -27,6 +27,8 @@
 
 公共職業訓練を修了し、ITパスポートを含む4資格を取得しました。[スキルシート](./docs/skill-sheet.md) ／ [応募条件・連絡先](./docs/overview-for-recruiters.md)
 
+社内研修では、Linuxに構築したWebサーバーのページを別端末から開き、Zabbixで監視対象との疎通を確認しました。個人ラボでは、AIの案内でWebの入口を停止・再開し、利用者が通る経路に再び応答が返ることを確かめました。「サイトが開けない」という問い合わせで、利用者の画面と監視側の状態をどう照合するかを学んでいます。[社内研修の操作と確認](./docs/skill-sheet.md#linux-サーバーの社内研修) ／ [個人実習の復旧記録](./docs/practice-status.md#社内サイトが開けないときの確認)
+
 Linuxの実習、Ansibleによる自動化、Python・PHPの訓練作品は[ポートフォリオサイト](https://ns7jp.github.io/)にまとめています。
 
 <!-- markdownlint-disable-next-line MD033 -->

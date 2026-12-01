@@ -23,6 +23,12 @@
 | 2026/10/07〜　別のIT企業でのトライアル就労・社内研修 | 検証環境でサーバー構築の演習に取り組みました。基礎研修ではネットワーク、Windows のコマンドプロンプト（CMD）、Excel、PHP を学んでいます（11月5日確認）。[公開プロフィールの研修記録](https://github.com/ns7jp/ns7jp.github.io/blob/aed5f39a70edeeade04b5259159859d2870f1d37/me.html#L190) |
 | 就業先 | IT 企業（社名は面談時に開示） |
 
+#### 社内研修での Web サーバー構築と監視（2026年7月以降）
+
+Hyper-V に CentOS Stream 8 を導入して固定 IP を設定し、Apache で公開したページを別端末のブラウザーから開きました。Zabbix の画面では対象ホストとの疎通を確認しました。httpd の稼働状態はシェルスクリプトでプロセス数から判定し、10分ごとに結果をファイルへ記録するよう設定しました。Ansible の演習では、nginx の導入と自動起動を設定し、変更が適用されたという出力を読んだ後に、既定のページが表示されることも確認しました。[設定と確認方法](./skill-sheet.md#linux-サーバーの社内研修)
+
+ヘルプデスクで「サイトが開かない」と相談されたら、利用者がどの端末で何を開いたかを聞き、画面に出た表示と、監視側から見えた状態を分けて運用担当者に伝えたいです。サーバー構築の経験は社内研修と個人の検証環境で積んでいます。
+
 #### 取り組み事例: AD ドメイン参加時の名前解決障害（2026-08）
 
 8月の研修記録には、クライアントがドメインを見つけられず、仮想ネットワークの接続先と、クライアントが参照する DNS サーバーを見直した経緯があります。この事例は AI が代筆しており、参加時に使ったコマンドと正確なエラー文は私の記憶で確認できていません。[研修時の記録と確認が残る点](./resume-evidence.md#取り組み事例-ad-ドメイン参加時の名前解決障害2026-08)
@@ -97,7 +103,7 @@ Linux・Windows Server の構築と監視の演習では、設定、試験結果
 ## 7. ポートフォリオ
 
 - **ヘルプデスクの対応例**　共有フォルダの模擬チケットのほか、PC の動作が遅い場合やネットワークに接続できない場合の聞き取りと案内を掲載しています。[問い合わせと対応ログの記入例](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/support-scenarios.md)
-- **技術学習の記録**　Linux / Windows Server の構築・監視・復旧の実習について、環境と結果を公開しています。[server の検証記録](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
+- **個人プロジェクト server-monitor**　個人ラボでは AI の案内で Web の入口を停止・再開し、それぞれの状態で同じ URL への応答を確かめました。GitHub Actions で監視ラボを一時環境に配備した自動試験では、23項目が合格しました。[構成と復旧試験の実測](./resume-evidence.md#個人プロジェクト-server-monitor) ／ [Linux・Windows の検証記録](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
 - **職業訓練の開発作品**　Python の定型文管理アプリには、問い合わせの受付文を保存し、コピーして貼り付ける操作確認手順があります。作品のコードやテストの作成・修正に AI の支援を利用しています。[定型文の操作確認手順](https://github.com/ns7jp/works/blob/main/docs/demo-flow.md#定型文管理アプリ) ／ [Python・PHP 等の6作品](https://github.com/ns7jp/works)
 
 ## 8. 学歴・職業訓練
