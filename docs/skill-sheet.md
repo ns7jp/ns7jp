@@ -26,7 +26,7 @@
 | 台帳との照合・表計算 | 前職で実施 | 棚の商品と台帳を照合して品番の表記をそろえ、Excel のピボットテーブルで品番別・月別の出庫数を集計しました。貸与端末の現物と資産台帳を管理番号で照合する仕事に活かしたいです。[集計と照合の方法](./business-improvement/picking-improvement.md#33-集計に使ったツール) |
 | 期待した動作と実際の結果を比べる | 前職で実施 | 自動販売機を仕様書に沿って操作し、不具合を報告しました。問い合わせでも、利用者が試した操作と実際に出た表示を一緒に記録して、担当者に引き継ぎたいです。[前職で担当した動作試験](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/skills-reference.md#pcit基礎) |
 | 状況の聞き取りと引き継ぎ | AI の支援で作成した模擬チケット | 共有フォルダが開けないという架空の相談を題材に、仕事への影響と期限、画面の表示、確認できた範囲、担当者への依頼、次の連絡時刻を記録しています。[一次受付の記入例](./helpdesk-intake.md) |
-| Windows のユーザーと共有フォルダ | 企業研修で権限管理を学び、個人の VM で AI の案内を受けて試験 | 異動を設定しても利用者の画面に旧部署のドライブが残りました。同じ利用者でサインインし直し、新部署のファイルを開けることと、旧部署の共有先を直接指定すると拒否されることを確認しました。[部署異動の検証](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証) |
+| Windows のユーザーと共有フォルダ | 社内研修と個人の VM 実習 | 研修では共有先を UNC パスで開き、利用者をグループから外すとアクセスが拒否されることを確認しました。個人の VM では AI の案内で部署異動を試し、同じ利用者でサインインし直した後、新部署のファイルが読め、旧部署へのアクセスが拒否されることを確かめました。[研修の内容](#windows-server-2019-の社内研修) ／ [個人実習の記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証) |
 
 ## 経歴（IT 関連）
 
@@ -46,6 +46,22 @@ AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証
 
 11月の本人実習は AI の案内に沿った操作で、原画像・生ログはリポジトリ未収録です。外部通知、全構成の受け入れ、長期稼働の実績には数えません。[実習状況と原記録](./practice-status.md)
 
+### Windows Server 2019 の社内研修
+
+Hyper-V 上に Windows Server 2019 を ISO から導入し、社内研修の検証環境で次の演習に取り組みました。IT の実務案件での構築・客先常駐は未経験です。
+
+| 演習 | 設定した内容と確認方法 |
+| --- | --- |
+| ドメインと名前解決 | 固定 IP を設定し、Active Directory ドメインサービス（AD DS）と DNS で新しいフォレストのドメインコントローラー（DC）を構築しました。DNS で LDAP・Kerberos・グローバルカタログの SRV レコードが自動登録され、Netlogon の再起動後に再登録されることを確認しました。 |
+| アカウント・グループ管理 | 組織単位（OU）、ユーザー、グループを作成し、グループのスコープと種類を使い分けました。ユーザーの個別作成には dsadd と New-ADUser、一括登録には CSVDE と LDIFDE を使いました。 |
+| ポリシー適用・共有アクセス | グループポリシー（GPO）を OU にリンクし、ログオンスクリプトとフォルダーリダイレクトを設定しました。ローカル、サイト、ドメイン、OU の適用順とリンク順を考慮し、`gpupdate /force` でポリシーを更新し、反映を確認しました。未適用時はコマンドプロンプトからの書き込み結果で権限とパスを切り分けました。共有権限と NTFS 権限を設定し、共有先を UNC パスで開いて、グループから外した場合にアクセスが拒否されることも確かめました。 |
+| DC の移行・ドメイン名変更 | 移行元を全体バックアップし、`Move-ADDirectoryServerOperationMasterRole` で追加 DC に FSMO の5役割を移行しました。netdom、repadmin、dcdiag で役割の配置、複製、DC の状態を確認。旧 DC の降格・オブジェクト削除、機能レベルの引き上げ、w32tm による時刻同期の設定も行いました。ドメイン名変更の演習では rendom で名前を変更し、gpfixup で GPO の参照先を修正しました。 |
+| DHCP・FTP | AD で DHCP サーバーを承認し、スコープ、リース期間、オプションを設定して検証しました。IIS では基本認証と NTFS 権限を設定した FTP サイトを作り、ポート21で接続を確認しました。 |
+| SQL Server | SQL Server 2019 Developer Edition を既定インスタンス・混合認証で構築し、照合順序（Japanese_CI_AS）、tempdb、並列度の上限（4）を設定しました。SSMS と sqlcmd で接続し、テーブル作成、データの登録・読取り、カタログ照会を確認しました。 |
+| ログ確認・PowerShell | `Get-WinEvent -FilterHashtable` でイベント ID 1102・4625・4719・4740・4771 を抽出しました。PowerShell 5.1 では Get-Process で対象プロセスの起動状態を調べ、停止しているときに起動し直すスクリプトを作成しました。 |
+| 端末管理（MECM） | 前提となる ADK、IIS、.NET 3.5、WSUS を整備し、SQL Server 2022 を指定の照合順序（SQL_Latin1_General_CP1_CI_AS）で構築して、Microsoft Endpoint Configuration Manager のプライマリサイトを導入しました。 |
+| Azure へのテスト移行 | Azure Portal で東日本リージョンに VM（Standard_D2s_v3）を作成し、ネットワークセキュリティグループ（NSG）を設定しました。Azure Migrate でテスト移行を実施しました。 |
+
 ### Linux サーバーの社内研修
 
 2026年7月以降に受けた社内研修でのハンズオンです。設定の確認には、サーバー側の出力、監視画面、別端末でのページ表示を使いました。顧客環境でのサーバー構築は未経験です。
@@ -63,6 +79,7 @@ AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証
 | 区分 | OS・主要技術 | 経験範囲 |
 | --- | --- | --- |
 | インフラ研修 | Windows Server 2022、Linux、Hyper-V、AD、DHCP、SSH、Apache、Zabbix、Ansible、Docker | 2026/7〜9 の研修で使用 |
+| Windows Server 2019 社内研修 | AD DS、DNS、GPO、NTFS、DHCP、IIS、SQL Server、PowerShell、MECM、Azure Migrate | [共有先の実効権限、DC の移行、各サービスの構築・検証](#windows-server-2019-の社内研修) |
 | Windows 個人学習 | Windows Server 2022、AD DS、DNS、GPO、WSUS、Windows Server バックアップ、PowerShell | 9月の構築・試験・復旧演習と、11月整理のクライアント連携・アクセス制御で使用 |
 | Linux 基本設定 | Ubuntu 24.04、AlmaLinux 9、OpenSSH、UFW、LVM、systemd-timesyncd、chrony | 固定 IP・SSH 鍵認証・時刻同期・自動更新等。chrony は Ansible で適用 |
 | コンテナ・監視 | Docker Compose、Nginx、Prometheus、Grafana、Loki、Alertmanager | 個人ラボの部分構成で数値とログを確認。AI の案内でアプリを停止し、同じ VM 内で障害通知を受け取り、手動復旧後に復旧通知を確認しました。[server-monitor の構成と試験結果](./resume-evidence.md#個人プロジェクト-server-monitor) |

@@ -57,7 +57,7 @@
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="27-クラウド基盤の転用可能性aws--azure"></a>
 
-- **[AWS → Azure](./career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)**：ネットワーク・IAM 等の対応表。AWS は `validate` / `fmt` までで実環境への `apply` は未実施、Azure の補完演習も設計のみ・未実施です。
+- **クラウドでの構築・移行**　社内研修では Azure Portal で仮想マシンを構築し、Azure Migrate でテスト移行を行いました。個人ラボの AWS は Terraform の `validate` / `fmt` までで、AWS と Azure を比較する補完演習は設計段階です。[社内研修の範囲](./skill-sheet.md#windows-server-2019-の社内研修) ／ [個人ラボの AWS・Azure 対応表](./career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)
 
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="28-現物スキルの転用物流現場--データセンター現地作業デスクワーク適応"></a>

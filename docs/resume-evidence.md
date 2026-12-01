@@ -105,6 +105,8 @@ Hyper-V で Windows Server 評価版の AD DS を構築した際、クライア�
 
 ### インフラ / 運用
 
+Windows Server 2019 の構築・共有権限の検証、ドメインコントローラー間の役割移行、Azure Migrate のテスト移行は社内研修で経験しました。下表の Windows Server 2022 の復元・役割奪取は、個人の仮想環境で別に行った試験です。[Windows Server 2019 の研修で設定・検証した項目](./skill-sheet.md#windows-server-2019-の社内研修)
+
 | 分類 | 項目 | レベル |
 | --- | --- | --- |
 | OS | Linux サーバー構築・基本運用（Ubuntu） | ○（[9/7〜8 に Ubuntu Server を手作業で初期構築](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-lab-base01-initial-build.md)。ほかに個人ラボと研修での構築・確認） |
