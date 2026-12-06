@@ -1,6 +1,6 @@
 # 代表実績と、その根拠
 
-[採用担当者向け要約](../overview-for-recruiters.md) / [プロフィール](../../README.md) / [全件の検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
+[採用担当者向け要約](../../docs/overview-for-recruiters.md) / [プロフィール](../../README.md) / [全件の検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
 
 **原画像を確認できる Linux の3事例**をまとめています。設定不備の修正、停止の監視、アプリの自動再起動について、結果と根拠をたどれます。
 以下は本人が手元の Hyper-V VM を操作した学習記録です。AI は手順案内・結果の整理を支援しました。
@@ -51,17 +51,17 @@
 | --- | --- | --- |
 | [AD 構築・31項目 PASS][ad-record]、[System State 復元][ad-restore] | 結果票と当時の画面から転記した出力。原画像・生ログは未収録 | 元ファイルの所在確認、または新しい日付での再実施 |
 | [WSUS 構築・総合 FAIL][wsus-build]、[原因調査と修正][wsus-fix] | 結果票と転記。絞り込みが空になった操作は未特定 | 修正済み手順で必須28項目を通し再試験。過去の FAIL は保持 |
-| [10/1 の Nginx 停止・再開][nginx-record] | AI が案内し本人が操作した結果票。原画像・生ログは未収録 | [ライブデモ](../../archive/demo-script.md#本人による小さな構成の確認)を本人が実施し、操作・判断・終了コードを保存 |
+| [10/1 の Nginx 停止・再開][nginx-record] | AI が案内し本人が操作した結果票。原画像・生ログは未収録 | [ライブデモ](../demo-script.md#本人による小さな構成の確認)を本人が実施し、操作・判断・終了コードを保存 |
 
 原資料が見つからない箇所を、今回作った画面や推測の出力で埋めません。再実施は別の日付・環境の記録として追加します。
 
 ## 10/31 以降：最近の本人実習
 
-Nginx の停止・手動復旧と再起動後の確認は、[実習状況と次の確認](../practice-status.md#1031nginx-の停止手動復旧)にまとめています。本人の操作範囲、資料の保存状況、未確認事項もそちらで確認できます。
+Nginx の停止・手動復旧と再起動後の確認は、[実習状況と次の確認](../../docs/practice-status.md#1031nginx-の停止手動復旧)にまとめています。本人の操作範囲、資料の保存状況、未確認事項もそちらで確認できます。
 
 11/5 の [KVM 監視・通知実習](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-05-kvm-monitoring-notification.md)では、AI の案内で本人が同じ7サービス部分構成の正常確認、app 停止、ローカル FIRING 受信、手動復旧、RESOLVED 受信と最終正常確認を行いました。通知先は VM 内の受信器です。原画像・生ログ・受信 JSON は未収録で、上の原画像付き3事例と資料の状態が異なります。
 
-11/6 の [Nginx 停止・復旧と本人の説明](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-06-nginx-guided-recovery.md)も公開しています。次は[短い結果票](../evidence/templates/linux-live-demo.md)で、本人が選んだ確認と理由、各段階の実出力、実行日時・対象版を一緒に保存します。11/5〜6 の原資料が残っていなければ、新しい日付で再実施し、当時の記録とは分けます。
+11/6 の [Nginx 停止・復旧と本人の説明](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-06-nginx-guided-recovery.md)も公開しています。次は[短い結果票](./templates/linux-live-demo.md)で、本人が選んだ確認と理由、各段階の実出力、実行日時・対象版を一緒に保存します。11/5〜6 の原資料が残っていなければ、新しい日付で再実施し、当時の記録とは分けます。
 
 ## 資料の確認と、次の実行
 
@@ -70,7 +70,7 @@ Nginx の停止・手動復旧と再起動後の確認は、[実習状況と次�
 2026-10-31 に Codex が、リンク先24ファイルの存在と、上記3演習の画像計56枚の SHA-256 が保存済み一覧に一致することを確認しました。これは資料の整合確認です。
 原画像のハッシュはファイルの同一性を確かめるもので、操作主体・撮影日時・本人の理解を認証するものではありません。
 
-本人の次の予定と未実施の記入用紙は、[実習状況の採録計画](../practice-status.md#採録計画と記入用紙)をご覧ください。
+本人の次の予定と未実施の記入用紙は、[実習状況の採録計画](../../docs/practice-status.md#採録計画と記入用紙)をご覧ください。
 
 [linux-record]: https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-09-08-lab-base01-initial-build.md
 [linux-images]: https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/screenshots/2026-09-07-08-lab-base01/README.md

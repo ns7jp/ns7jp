@@ -1,6 +1,6 @@
 # 現場経験とインフラ運用の比較資料
 
-[経験と志望理由の要約](../docs/career-bridge.md) ／ [志望トラックと証跡](../docs/target-roles.md)
+[経験と志望理由の要約](./career-bridge.md) ／ [志望トラックと証跡](./target-roles.md)
 
 採用向け本文から分けた、仕事の進め方・技術概念・設計資料の対応表です。**転用の考え方を整理した資料であり、記載した IT 業務の実務経験や独力技能の一覧ではありません。** 文書・コードには [AI の生成支援](../docs/ai-usage.md)を利用しています。
 
@@ -181,4 +181,4 @@ Azure 側については、上記の対応表を実機で検証する演習設�
 
 ## 関連資料
 
-[実装対応表](./server-monitor-improvements/README.md) ／ [ADR](./adr/README.md) ／ [構成図](./architecture-diagram.md) ／ [資格取得計画](../docs/certifications/roadmap.md)
+[実装対応表](./server-monitor-improvements/README.md) ／ [ADR](./adr/README.md) ／ [構成図](./architecture-diagram.md) ／ [資格取得計画](./certifications/roadmap.md)

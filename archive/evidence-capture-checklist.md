@@ -22,8 +22,8 @@
 
 | 改善 | 資料・準備の状態 | 実施の状態と再開条件 |
 | --- | --- | --- |
-| 結果から原資料への導線 | [代表実績と原画像・ハッシュ](../docs/evidence/featured-evidence.md)を作成。既存画像56枚のハッシュ一致を確認 | AD・WSUS・10/1 の未収録原資料は所在未確認。取得できなければ新しい日付で再実施 |
-| 本人のライブ実演 | [実施・採録手順](./demo-script.md#本人による小さな構成の確認)と[記録用紙](../docs/evidence/templates/linux-live-demo.md)を準備 | 10/31・11/6 に AI 案内付き本人操作で正常→停止→手動復旧を確認。11/6 は本人の説明と AI の補足を分けて記録。独力実演は未確認、原画像・生ログは未収録。原資料の照合・記録用紙への本人記入は残作業。[結果と範囲](../docs/practice-status.md) |
+| 結果から原資料への導線 | [代表実績と原画像・ハッシュ](./evidence/featured-evidence.md)を作成。既存画像56枚のハッシュ一致を確認 | AD・WSUS・10/1 の未収録原資料は所在未確認。取得できなければ新しい日付で再実施 |
+| 本人のライブ実演 | [実施・採録手順](./demo-script.md#本人による小さな構成の確認)と[記録用紙](./evidence/templates/linux-live-demo.md)を準備 | 10/31・11/6 に AI 案内付き本人操作で正常→停止→手動復旧を確認。11/6 は本人の説明と AI の補足を分けて記録。独力実演は未確認、原画像・生ログは未収録。原資料の照合・記録用紙への本人記入は残作業。[結果と範囲](../docs/practice-status.md) |
 | 本人の Ubuntu 初期構築 | [10/25 に用意した結果票](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)を使用 | **NOT RUN**。結果票は下書き。新規 VM で本人が実施 |
 | 再起動・監視・通知・別 VM 復元 | 既存の順位 0e・1・2・3 の手順と結果票を使用 | 10/31 に再接続後の app / nginx と HTTP 200、11/5 に KVM の7サービス部分構成で監視→ローカル FIRING→手動復旧→RESOLVED を本人が AI の案内で確認。全構成の受け入れ、24時間点検、外部 Slack・メール通知、別 VM 復元は未完了。原画像・生ログ・受信 JSON は未収録。[結果と範囲](../docs/practice-status.md) |
 | WSUS の修正後再試験 | 既存の順位 2b の修正済み手順と必須28 IDを使用 | 手元の Windows Server への接続設定なし。対象・退避・同期条件を確認して再開。過去の総合 **FAIL** は維持 |
@@ -42,7 +42,7 @@
 | --- | --- | --- |
 | 0 | **AI を使わない独力再現（1 件目）** | **既定は、新しい VM での Ubuntu Server の初期構築**（固定 IP・SSH 鍵認証・UFW・時刻同期、`sshd -t` での誤設定の検出と復旧）を、手順書と man だけで行うこと。構築の力を示すため、ローカルの pytest 実行などは補助の記録とし、1 件目には数えない。以下はその他の候補：[独力再現ガイド](https://github.com/ns7jp/server/blob/main/docs/independent-rerun-guide.md)の元ログ 5 件のハッシュ照合は、元ログ・照合用一覧が現存する場合に選ぶ。旧環境がなければ同ガイドのローカル静的・単体検証を候補にし、現在の環境・SHA・実行範囲を新しい記録として残す。過去の元ログを作り直さない。既存テンプレートへ実施前の条件、開始・終了時刻、全出力、参照資料、詰まった点と判断理由を本人が記録する。手順書・man・公式資料は参照可。途中で AI に相談した場合も支援区分を正しく書く。実出力と本人の説明を保存する。連続録画は任意の補助資料であり、録画だけで支援の有無や理解を認証できるわけではない。この一件から構築・復旧全体の独力習得へは広げない |
 | 0b | **`LEARNINGS.md` の残りの記入**（9 月分 3 件（#10〜#12）は 2026-09-27 に記入済み。9 月分の記入待ちは #13〜#21 の 9 件が残っています。2026-08 以前のうち、AI が本文・学びとも代筆した 4 件（Promtail、docker kill の 2 件、Hyper-V での AD ドメイン参加）の書き直しは未完了。UFW の allow と limit の競合、コンテナの chrony（systemd の誤診）の 2 件は、症状〜対処の本文が AI の下書きで、学びは本人の記述） | 非公開の運営記録にある記入待ちリストの #13〜#21 の「学び」欄を本人が書き、書いたものから `LEARNINGS.md` へ移す。あわせて AI 代筆だった 2026-08 の AD ドメイン参加エントリを、参加に使ったコマンドと正確なエラー文を含めて書き直す（Hyper-V の仮想スイッチは外部・内部・プライベートの 3 種で、「ホストオンリー」は VirtualBox / VMware の用語） |
-| 0c | **面接でのライブ操作の練習** | [デモ台本の「面接でのライブ操作」](./demo-script.md#本人による小さな構成の確認)をまず本人が 1 回通し、[記録用紙](../docs/evidence/templates/linux-live-demo.md)に所要時間・終了コード・判断・参照資料・詰まった箇所を記録する。手順書・man・公式資料は参照可。AI に相談した回は支援内容を残し、AI なしの回と区別する |
+| 0c | **面接でのライブ操作の練習** | [デモ台本の「面接でのライブ操作」](./demo-script.md#本人による小さな構成の確認)をまず本人が 1 回通し、[記録用紙](./evidence/templates/linux-live-demo.md)に所要時間・終了コード・判断・参照資料・詰まった箇所を記録する。手順書・man・公式資料は参照可。AI に相談した回は支援内容を残し、AI なしの回と区別する |
 | 0d | **AWS の小規模構成を 1 回完了する（クラウド応募向け）** | アカウント・リージョン・費用上限・終了時刻を決め、[既存 EC2 1 台キットの採録手順](https://github.com/ns7jp/aws/blob/main/evidence/level02/README.md)で構築→HTTP 確認→状態観測→削除→残存リソース・実費確認を行う。無料枠適用は前提にしない。請求が未反映なら費用確認は保留。AWS CLI での構築は Terraform の `apply / destroy` 実績と区別し、Terraform を選ぶ場合は順位 6 の既存手順へ進む |
 | 0e | **既存 Ubuntu VM で再起動・24 時間点検・別 VM 復元** | [小構成の続編](https://github.com/ns7jp/server/blob/main/docs/partial-lab-continuation.md)と[結果票](https://github.com/ns7jp/server/blob/main/docs/evidence/templates/partial-lab-continuation-record.md)を使う。接続先・復旧コンソール・資源・保管済みバックアップを確認し、再起動前後、+0/+1/+6/+24h、別の新規 VM への復元を実測する。4 時点の間欠点検を連続監視や稼働率 100% に読み替えない。外部通知は順位 3 の別確認。新規 VPS 契約はこの演習の必須条件にしない |
 | 0f | **ネットワーク機器の設定（シミュレーター）** | Cisco Packet Tracer などで VLAN・トランク・静的ルート・ACL を設定し、`show running-config`・`show vlan brief`・`ping` の結果を採録。CCNA の学習と兼ねる |
@@ -69,7 +69,7 @@
    次回は本人が目的・期待結果を説明しながら再実行し、対象版・実出力・参照資料を残す。
    独力再現、全構成の受け入れ、初期構築や長時間稼働の未完了項目は区別する。
    旧優先番号とグループ分けは過去の実施・計画の履歴としてだけ参照する。
-2. Linux サーバーの採録物は **server 側の [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)** に集約する。Windows / AD・winget のプロフィール固有証跡は、本リポジトリの[補助トラック証跡台帳](../docs/evidence/README.md)に保存する。
+2. Linux サーバーの採録物は **server 側の [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)** に集約する。Windows / AD・winget のプロフィール固有証跡は、本リポジトリの[補助トラック証跡台帳](./evidence/README.md)に保存する。
 3. **実物が貯まるまで、改善設計 06–17 に新規テーマを追加しない**（[新規設計を増やさない運用ルール](#新規設計を増やさない運用ルール)）。
 4. 「設計サンプル」と「実測証跡」を**絶対に混同しない**（既存の honesty 方針を踏襲）。
 5. 証跡を追加する変更は、保存先リポジトリの PR テンプレートに沿って、変更理由・確認結果・ロールバック・証跡リンクを残す。
@@ -107,7 +107,7 @@
 | ✅ 3 | ~~`docker compose up` 後の **Grafana 実画面**（CPU/メモリ/HTTP/アラート状態）~~ **2026-08-18 採録完了** → [記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) | ローカル Linux + Docker | 0 円 | [アーキテクチャ図](./architecture-diagram.md) |
 | 4 | Alertmanager → **Slack に実際に発火した通知** のスクショ | 同上 + Slack Webhook | 0 円 | [今後の興味リスト](./roadmap/README.md) |
 | ✅ 5 | ~~Loki + Grafana Alloy の **ログ検索実画面**（クエリ + 結果）~~ **2026-08-18 採録完了**（上記記録に含む） | 同上 | 0 円 | [01 ログ集約](./server-monitor-improvements/01-loki-log-aggregation.md) |
-| ✅ 6 | ~~**ネットワーク切り分けの一次メモ**（dig / traceroute / ss / tcpdump で既存ラボの経路と名前解決を実際に調べる）~~ **2026-08-21 実質完了** → [記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-21-network-firstlook.md)（`ss` / `docker port` / `docker inspect` で切り分け、`internal: true` ネットワークがホストへのポート公開を無効化する不具合を発見・原因特定。当初想定していたホスト公開ポート経由ではなく、コンテナ IP を直接指定する方法・`docker compose exec` 経由で、名前解決・経路（traceroute）・実際のパケット（tcpdump）のすべてを観察できた） | 同上 | 0 円 | [今後の興味リスト](./roadmap/README.md) / [橋渡し](../docs/career-bridge.md) |
+| ✅ 6 | ~~**ネットワーク切り分けの一次メモ**（dig / traceroute / ss / tcpdump で既存ラボの経路と名前解決を実際に調べる）~~ **2026-08-21 実質完了** → [記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-21-network-firstlook.md)（`ss` / `docker port` / `docker inspect` で切り分け、`internal: true` ネットワークがホストへのポート公開を無効化する不具合を発見・原因特定。当初想定していたホスト公開ポート経由ではなく、コンテナ IP を直接指定する方法・`docker compose exec` 経由で、名前解決・経路（traceroute）・実際のパケット（tcpdump）のすべてを観察できた） | 同上 | 0 円 | [今後の興味リスト](./roadmap/README.md) / [橋渡し](./career-bridge.md) |
 | ✅ 7 | ~~**D-1 復旧演習の実測**（検知 → 復旧の各ステップを実時間で計測）~~ **2026-08-19 採録完了（PASS、RTO 13秒）** → [記録](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-19-D-1.md) | 同上 | 0 円 | [05 バックアップ・復旧演習](./server-monitor-improvements/05-backup-recovery-drill.md) |
 
 > **優先 3 は 2026-08-18 に採録完了しました。** あわせて `server/docs/screenshot.png` も
@@ -119,7 +119,7 @@
 
 | 優先 | 採録する証跡 | 必要環境 | 想定コスト | 紐づく設計書 |
 | --- | --- | --- | --- | --- |
-| △ 8a | **Windows / AD 公開用再現ラボ**（評価版 AD DS でユーザー作成〜棚卸し、DNS 障害復旧） | 自宅 PC + Hyper-V / VirtualBox（評価版） | 0 円 | [Windows / AD 公開再現ラボ](../docs/evidence/templates/windows-ad-lab.md) |
+| △ 8a | **Windows / AD 公開用再現ラボ**（評価版 AD DS でユーザー作成〜棚卸し、DNS 障害復旧） | 自宅 PC + Hyper-V / VirtualBox（評価版） | 0 円 | [Windows / AD 公開再現ラボ](./evidence/templates/windows-ad-lab.md) |
 | 9 | `terraform apply` → `destroy` と **Cost Explorer の実費** | 承認済み AWS アカウント | 数十〜数百円 | [03 AWS + Terraform](./server-monitor-improvements/03-terraform-aws.md)（大規模な本番想定設計）／ [11 AWS基礎構築演習設計](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/11-aws-foundational-exercise-design.md)（VPC・EC2 1 台の最小構成。まずこちらを先に回し切る） |
 
 > 優先 8a は**部分実施**です。トライアル就業先の研修で AD DS を構築し、クライアントの DNS 設定が原因だったドメイン参加障害を切り分けた経験は [LEARNINGS.md](../LEARNINGS.md) にあります（この記述は AI が代筆したもので、私の書き直しはまだです）。ただし、研修先の情報を含まない PowerShell のユーザー作成・棚卸し・domain 参加復旧ログは未採録です。公開実績にする場合は、隔離した自宅ラボ等で再現して機密情報を含まない一次出力を残します。
@@ -227,7 +227,7 @@
 
 > 研修では AD DS の構築と名前解決障害の切り分けまで経験済みです。以下は、研修先の情報を
 > 持ち出さずに、アカウント操作の一次出力を公開可能な形で再現するための未実施手順です。
-> 実行時は[公開再現ラボの記録テンプレート](../docs/evidence/templates/windows-ad-lab.md)を
+> 実行時は[公開再現ラボの記録テンプレート](./evidence/templates/windows-ad-lab.md)を
 > `docs/evidence/YYYY-MM-DD-windows-ad-lab.md` へコピーし、一次出力と判定を保存します。
 
 1. Hyper-V / VirtualBox の Host-only または Internal switch 上に、Windows Server 評価版と
@@ -294,13 +294,13 @@
 ## 関連ドキュメント
 
 - [採用ご担当者さま向け 1 ページ版](../docs/overview-for-recruiters.md)
-- [志望トラックと証跡](../docs/target-roles.md)
+- [志望トラックと証跡](./target-roles.md)
 - [サーバー構築エンジニア学習プラン](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/README.md)（Phase 2 の成果物が優先 6、Phase 6 の成果物が優先 7・9 に対応）
 - [ビジュアルショーケース（差し替え対象）](./showcase/README.md)
 - [デモ動画台本](./demo-script.md)
 - [学習の一次記録（つまずきログ）](../LEARNINGS.md)
 - [改善設計の実装対応表](./server-monitor-improvements/README.md)
-- [Windows 補助トラック証跡台帳](../docs/evidence/README.md)
+- [Windows 補助トラック証跡台帳](./evidence/README.md)
 - [server 検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
 - [server-monitor ローカル証跡採録ガイド](https://github.com/ns7jp/server/blob/main/docs/evidence/local-evidence-quickstart.md)
 - [server-monitor 変更管理ミニ運用](https://github.com/ns7jp/server/blob/main/docs/change-management.md)

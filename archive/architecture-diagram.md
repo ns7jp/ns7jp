@@ -87,5 +87,5 @@ Logs または中央 Loki の導入を先に証明する。
 - [外部 probe / 中央 telemetry 設計](https://github.com/ns7jp/server/blob/main/docs/roadmap/external-probe-central-telemetry.md)
 - [server-monitor 改善計画 一覧](./server-monitor-improvements/README.md)（中長期テーマ 4 本は [ロードマップ](./roadmap/README.md) へ分離）
 - [ADR（アーキテクチャ決定記録）一覧](./adr/README.md)
-- [資格取得ロードマップ](../docs/certifications/roadmap.md)
-- [現場経験 ↔ インフラ運用 橋渡し](../docs/career-bridge.md)
+- [資格取得ロードマップ](./certifications/roadmap.md)
+- [現場経験 ↔ インフラ運用 橋渡し](./career-bridge.md)

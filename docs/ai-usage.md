@@ -1,6 +1,6 @@
 # AI 支援と資料作成の内訳
 
-[職務経歴書の要約](./resume.md#4-b-ポートフォリオにおける-ai-支援の範囲) ／ [実習と技術経験の詳細](./resume-evidence.md)
+[職務経歴書の要約](./resume.md#4-b-ポートフォリオにおける-ai-支援の範囲) ／ [実習と技術経験の詳細](../archive/resume-evidence.md)
 
 このポートフォリオは、**AI（Anthropic の Claude と OpenAI の Codex）の支援を大きく受けて作っています。** 文書の構成・執筆・調査に加えて、実装コード（Ansible role、Terraform module、CI workflow、テスト、ラボ、スクリプト）の生成にも使いました。範囲は主作品に限らず、プロフィール・サイト・副作品（design / shell / network / aws）・教材（learning）・職業訓練の作品集（works）を含む**公開中のすべての作品**です。
 
