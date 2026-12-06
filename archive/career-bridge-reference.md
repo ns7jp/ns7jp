@@ -2,9 +2,9 @@
 
 [経験と志望理由の要約](./career-bridge.md) ／ [志望トラックと証跡](./target-roles.md)
 
-採用向け本文から分けた、仕事の進め方・技術概念・設計資料の対応表です。**転用の考え方を整理した資料であり、記載した IT 業務の実務経験や独力技能の一覧ではありません。** 文書・コードには [AI の生成支援](./ai-usage.md)を利用しています。
+採用向け本文から分けた、仕事の進め方・技術概念・設計資料の対応表です。**転用の考え方を整理した資料であり、記載した IT 業務の実務経験や独力技能の一覧ではありません。** 文書・コードには [AI の生成支援](../docs/ai-usage.md)を利用しています。
 
-当時の作業記録では、在庫管理・ピッキングにかかる本人の時間が 1 日あたり約 1 時間短くなりました。元の時間記録は手元に残っていません。チームの残業時間、ミス件数、新人が独り立ちするまでの日数は継続して計測していません。[業務改善レポートの「作業時間の変化」](./business-improvement/picking-improvement.md#作業時間の変化)
+当時の作業記録では、在庫管理・ピッキングにかかる本人の時間が 1 日あたり約 1 時間短くなりました。元の時間記録は手元に残っていません。チームの残業時間、ミス件数、新人が独り立ちするまでの日数は継続して計測していません。[業務改善レポートの「作業時間の変化」](../docs/business-improvement/picking-improvement.md#作業時間の変化)
 
 IT 側の記載には、設計のみ・未着手のテーマ、CI / AI の実行結果、AI の案内に沿った本人操作が含まれます。[検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)で実施者・環境・日付・未確認範囲を確認できます。
 
@@ -33,7 +33,7 @@ flowchart LR
 | 標準化 | 場所マップ + 補充閾値表 | ランブック + IaC 化 |
 | 改善 | 繁忙期を含めて作業時間を継続して測ることが課題として残った | 月次 SLO レビュー |
 
-物流現場で「**継続計測ルール不在**」だった反省（[業務改善レポート](./business-improvement/picking-improvement.md)）が、サーバー監視ラボの [SLO 設計](./server-monitor-improvements/04-slo-design.md) に直接活きています。
+物流現場で「**継続計測ルール不在**」だった反省（[業務改善レポート](../docs/business-improvement/picking-improvement.md)）が、サーバー監視ラボの [SLO 設計](./server-monitor-improvements/04-slo-design.md) に直接活きています。
 
 ---
 
@@ -74,7 +74,7 @@ flowchart LR
 | 整理（要らない物を捨てる） | 不要 IAM ロール・古いシークレット削除 | [今後の興味リスト](./roadmap/README.md)（未着手） |
 | 整頓（定位置管理） | リソースタグ規約・Namespace 分離 | [03. Terraform 化](./server-monitor-improvements/03-terraform-aws.md) |
 | 清掃（日々の点検） | 監査ログ日次チェック | [今後の興味リスト](./roadmap/README.md)（未着手） |
-| 清潔（清掃の標準化） | 自動化された脆弱性スキャン CI | [職務経歴書「テクニカルスキル」（Trivy / pip-audit 実装済み）](./resume.md)（実装済み） |
+| 清潔（清掃の標準化） | 自動化された脆弱性スキャン CI | [職務経歴書「テクニカルスキル」（Trivy / pip-audit 実装済み）](../docs/resume.md)（実装済み） |
 | 躾（ルールの定着） | セルフチェックと CI による自動チェック | 各設計書の CI セクション |
 
 ### 2.5 災害対応・BCP
@@ -155,7 +155,7 @@ Azure 側については、上記の対応表を実機で検証する演習設�
 
 ## 4. 「失敗からの学び」を仕組み化する習慣
 
-物流現場では、棚の配置や補充手順を変えた後、ミス件数を継続して記録する仕組みを作れませんでした。[当時計測した範囲](./business-improvement/picking-improvement.md#作業時間の変化)
+物流現場では、棚の配置や補充手順を変えた後、ミス件数を継続して記録する仕組みを作れませんでした。[当時計測した範囲](../docs/business-improvement/picking-improvement.md#作業時間の変化)
 
 この経験を学習につなげるため、以下の設計・コード・今後のテーマに対応付けています。各項目の実装・検証範囲はリンク先と[実装対応表](./server-monitor-improvements/README.md)で区別します。
 
@@ -174,9 +174,9 @@ Azure 側については、上記の対応表を実機で検証する演習設�
 
 | 関心のある業務 | 経験・学習との接点 | 参照先 |
 | --- | --- | --- |
-| 社内ヘルプデスク | 新人向けの地図とチェックリストを作った経験。模擬チケットには、利用者への案内と担当者への引き継ぎの文面を掲載 | [地図とチェックリストに載せた内容](./business-improvement/picking-improvement.md#新人が商品を探すための地図とチェックリスト) ／ [一次対応の記入例](./helpdesk-intake.md) |
+| 社内ヘルプデスク | 新人向けの地図とチェックリストを作った経験。模擬チケットには、利用者への案内と担当者への引き継ぎの文面を掲載 | [地図とチェックリストに載せた内容](../docs/business-improvement/picking-improvement.md#新人が商品を探すための地図とチェックリスト) ／ [一次対応の記入例](../docs/helpdesk-intake.md) |
 | サーバー監視・運用 | 構築 → 監視 → 障害対応を学ぶ設計・実装（AI 支援あり） | [server](https://github.com/ns7jp/server) |
-| 業務改善提案 | 数値で語る改善、上長合意の取り方 | [業務改善レポート](./business-improvement/picking-improvement.md) |
+| 業務改善提案 | 数値で語る改善、上長合意の取り方 | [業務改善レポート](../docs/business-improvement/picking-improvement.md) |
 | ドキュメント運用 | AI の文書生成支援を受けた手順書・設計書の整理 | 本リポジトリ全体 |
 
 ## 関連資料

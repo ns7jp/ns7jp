@@ -1,6 +1,6 @@
 # デモ手順の動作確認（2026-10-31、AI 実行）
 
-[証跡の索引](README.md) / [本人のライブ操作手順](../demo-script.md#本人による小さな構成の確認)
+[証跡の索引](./README.md) / [本人のライブ操作手順](../demo-script.md#本人による小さな構成の確認)
 
 **Codex がクラウド作業環境でデモ手順を検証し、対象の 10 観点が PASS でした。本人の操作・判断・独力再現の実績には加えません。**
 入口の停止と手動復旧、外形監視の変化を確認しました。ローカル通知は別途投入した合成アラートによる試験です。
@@ -58,13 +58,13 @@
 認証ヘッダー、全環境変数、CA、ホストの資源情報を含む API 本文、展開済み Compose 設定は収録していません。
 公開用コピーは Codex が確認しました。本人の公開確認・第三者レビューは未実施です。
 
-- [実コマンド・終了コード・必要出力の抜粋](assets/2026-10-31-demo-procedure-check/verification-excerpt.txt)
-- [10 観点の結果 JSON](assets/2026-10-31-demo-procedure-check/checks.json)、[FIRING / RESOLVED の受信イベント](assets/2026-10-31-demo-procedure-check/local-webhook-events.json)
-- [使用イメージの識別子](assets/2026-10-31-demo-procedure-check/image-identities.txt)
-- [一時 Dockerfile](assets/2026-10-31-demo-procedure-check/Dockerfile)、[上書き設定](assets/2026-10-31-demo-procedure-check/compose.check.json)、[ローカル通知設定](assets/2026-10-31-demo-procedure-check/alertmanager.yml)
-- [Compose 呼び出し](assets/2026-10-31-demo-procedure-check/compose.sh)、[実際に使用した検証プログラム](assets/2026-10-31-demo-procedure-check/run-check.py)
-- [後片付けの確認](assets/2026-10-31-demo-procedure-check/cleanup-excerpt.txt)、[非公開元ログの SHA-256](assets/2026-10-31-demo-procedure-check/source-transcript-sha256.txt)
-- [公開コピーの SHA-256 一覧](assets/2026-10-31-demo-procedure-check/SHA256SUMS)
+- [実コマンド・終了コード・必要出力の抜粋](./assets/2026-10-31-demo-procedure-check/verification-excerpt.txt)
+- [10 観点の結果 JSON](./assets/2026-10-31-demo-procedure-check/checks.json)、[FIRING / RESOLVED の受信イベント](./assets/2026-10-31-demo-procedure-check/local-webhook-events.json)
+- [使用イメージの識別子](./assets/2026-10-31-demo-procedure-check/image-identities.txt)
+- [一時 Dockerfile](./assets/2026-10-31-demo-procedure-check/Dockerfile)、[上書き設定](./assets/2026-10-31-demo-procedure-check/compose.check.json)、[ローカル通知設定](./assets/2026-10-31-demo-procedure-check/alertmanager.yml)
+- [Compose 呼び出し](./assets/2026-10-31-demo-procedure-check/compose.sh)、[実際に使用した検証プログラム](./assets/2026-10-31-demo-procedure-check/run-check.py)
+- [後片付けの確認](./assets/2026-10-31-demo-procedure-check/cleanup-excerpt.txt)、[非公開元ログの SHA-256](./assets/2026-10-31-demo-procedure-check/source-transcript-sha256.txt)
+- [公開コピーの SHA-256 一覧](./assets/2026-10-31-demo-procedure-check/SHA256SUMS)
 
 添付の一時パスは実行時のものです。秘密値は公開せず、後片付けで削除しました。
 追試には対象版のコード、専用環境に合わせたパス・ポート、新しい検証用秘密値と設定ファイルの準備が必要です。

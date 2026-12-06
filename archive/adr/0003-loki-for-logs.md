@@ -52,7 +52,7 @@ Prometheus と同じラベル思想で全文インデックスを持たないた
 
 ## 5. 見直しのきっかけ（トリガー）
 
-2026-09-28 に追加した節です。採用時に保守状況と EOL 予定を確認しておらず、Promtail の EOL（2026-03-02）で収集エージェントを Alloy へ移した経緯（[LEARNINGS.md](../../LEARNINGS.md)）を受けて、この判断を見直す条件をあらかじめ書いておきます。版の固定と更新の手順は、主作品の [ADR-008（監視 stack の image 版の固定と見直し）](https://github.com/ns7jp/server/blob/main/docs/design-decisions.md)を正本とし、この節はそれと同じ方針です。
+2026-09-28 に追加した節です。採用時に保守状況と EOL 予定を確認しておらず、Promtail の EOL（2026-03-02）で収集エージェントを Alloy へ移した経緯（[つまずきログ](../LEARNINGS-infra.md#2026-03-promtail-eol-から-grafana-alloy-への移行)）を受けて、この判断を見直す条件をあらかじめ書いておきます。版の固定と更新の手順は、主作品の [ADR-008（監視 stack の image 版の固定と見直し）](https://github.com/ns7jp/server/blob/main/docs/design-decisions.md)を正本とし、この節はそれと同じ方針です。
 
 次のいずれかが起きたら、この判断（Loki + Alloy）と使っている版を見直します。
 

@@ -11,7 +11,7 @@
 
 物流現場の在庫管理・ピッキングで作業時間を記録し、棚ラベル・動線・補充ルール・新人向けチェックリストを改善しました。上長へ数値を示して提案し、小さく試して展開することで、**自分の作業時間を 1 日約 1 時間短縮**しました。
 
-短縮時間は当時の自分の作業記録に基づきます。元の記録は手元に残っておらず、ミス件数や新人が独り立ちするまでの日数は継続して計測していません。[物流現場で見直した手順と作業時間の変化](./business-improvement/picking-improvement.md)
+短縮時間は当時の自分の作業記録に基づきます。元の記録は手元に残っておらず、ミス件数や新人が独り立ちするまでの日数は継続して計測していません。[物流現場で見直した手順と作業時間の変化](../docs/business-improvement/picking-improvement.md)
 
 <!-- markdownlint-disable MD033 -->
 <a id="2-スキル転用マップ"></a>
@@ -30,7 +30,7 @@
 - **引き継ぐ**　利用者が見た画面やメッセージ、試したことと結果を記録し、担当者に確認してほしい点を添えます。
 - **案内する**　画面で見る名前を使って手順を伝え、必要な作業を再開できたかをご本人に確かめます。
 
-部署異動後に会議の資料を開けなくなったという架空の相談を例に、利用者への返信と権限担当への引き継ぎを書き分けました。[AI の支援で作成した模擬チケット](./helpdesk-intake.md)
+部署異動後に会議の資料を開けなくなったという架空の相談を例に、利用者への返信と権限担当への引き継ぎを書き分けました。[AI の支援で作成した模擬チケット](../docs/helpdesk-intake.md)
 
 ## 志望の経緯
 
@@ -57,7 +57,7 @@
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="27-クラウド基盤の転用可能性aws--azure"></a>
 
-- **クラウドでの構築・移行**　社内研修では Azure Portal で仮想マシンを構築し、Azure Migrate でテスト移行を行いました。個人ラボの AWS は Terraform の `validate` / `fmt` までで、AWS と Azure を比較する補完演習は設計段階です。[社内研修の範囲](./skill-sheet.md#windows-server-2019-の社内研修) ／ [個人ラボの AWS・Azure 対応表](./career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)
+- **クラウドでの構築・移行**　社内研修では Azure Portal で仮想マシンを構築し、Azure Migrate でテスト移行を行いました。個人ラボの AWS は Terraform の `validate` / `fmt` までで、AWS と Azure を比較する補完演習は設計段階です。[社内研修の範囲](../docs/skill-sheet.md#windows-server-2019-の社内研修) ／ [個人ラボの AWS・Azure 対応表](./career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)
 
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="28-現物スキルの転用物流現場--データセンター現地作業デスクワーク適応"></a>
@@ -69,4 +69,4 @@
 
 ## 関連ドキュメント
 
-[職歴・応募条件](./overview-for-recruiters.md) ／ [AI 支援の内訳](./ai-usage.md) ／ [実測の台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) ／ [設計・技術比較の詳細](./career-bridge-reference.md)
+[職歴・応募条件](../docs/overview-for-recruiters.md) ／ [AI 支援の内訳](../docs/ai-usage.md) ／ [実測の台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) ／ [設計・技術比較の詳細](./career-bridge-reference.md)

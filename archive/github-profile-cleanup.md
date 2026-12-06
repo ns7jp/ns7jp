@@ -10,7 +10,7 @@
 
 ## 主作品と副作品
 
-ヘルプデスクの選考向けには、[問い合わせの模擬チケット](./helpdesk-intake.md)と[物流での新人支援](./business-improvement/picking-improvement.md#44-新人向けマップチェックリスト)を先に紹介しています。技術面の主作品は [server](https://github.com/ns7jp/server) で、Windows の共有フォルダや Linux の構築・監視・復旧を個人で学んだ記録があります。
+ヘルプデスクの選考向けには、[問い合わせの模擬チケット](../docs/helpdesk-intake.md)と[物流での新人支援](../docs/business-improvement/picking-improvement.md#44-新人向けマップチェックリスト)を先に紹介しています。技術面の主作品は [server](https://github.com/ns7jp/server) で、Windows の共有フォルダや Linux の構築・監視・復旧を個人で学んだ記録があります。
 
 > **2026-10-18 追記**：副作品（design・shell・network・aws）と教材の [learning](https://github.com/ns7jp/learning) は、更新を止めて参考資料にしました。各リポジトリの README に「更新停止（参考資料）」と書き、プロフィール README では案内を 1 文にまとめています。ファイルは消していません。
 

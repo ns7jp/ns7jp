@@ -72,4 +72,4 @@
 - [補助トラックの実測証跡・テンプレート一覧](../README.md)
 - [Windows / AD 公開再現ラボ テンプレート](./windows-ad-lab.md)
 - [一次対応ロールプレイ演習シート](../../helpdesk-roleplay-scenarios.md)
-- [AI 支援と資料作成の内訳](../../ai-usage.md)
+- [AI 支援と資料作成の内訳](../../../docs/ai-usage.md)

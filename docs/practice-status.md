@@ -63,13 +63,13 @@
 
 ## 次に確認すること
 
-次は、AI の案内を使わずに本人だけで小さな作業を行い、その結果を記録します。手順を開く前に最初に確かめることとその理由を書き、得られた結果と次の判断を続けます（[本人用の結果票](./evidence/templates/linux-live-demo.md)）。
+次は、AI の案内を使わずに本人だけで小さな作業を行い、その結果を記録します。手順を開く前に最初に確かめることとその理由を書き、得られた結果と次の判断を続けます。
 
 クラウド向けには [AWS の EC2 1台の採録手順](https://github.com/ns7jp/aws/blob/main/evidence/level02/README.md)を用意しています。費用上限と終了時刻を決めてから実施します。
 
-### 採録計画と記入用紙
+### 記入前の結果票
 
-サーバー構築・運用ラボで今後確かめる項目は[技術実習の採録計画](./evidence-capture-checklist.md#サーバー構築運用ラボの残タスク)に、記入前の結果票は[初期構築の結果票（下書き）](https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)と[ライブデモの記録用紙](./evidence/templates/linux-live-demo.md)にまとめています。
+記入前の結果票は[初期構築の結果票（下書き）](https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)にまとめています。
 
 ## 検証範囲の読み方
 
@@ -89,4 +89,4 @@
 - **実測済み**：実行結果がある状態です。
 - **未実施（NOT RUN）**：実行結果がない状態です。
 
-詳しい内訳は[AI 支援と資料作成の内訳](./ai-usage.md)、[代表実績と証拠](./evidence/featured-evidence.md)、[検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)にあります。
+詳しい内訳は[AI 支援と資料作成の内訳](./ai-usage.md)と[検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)にあります。
