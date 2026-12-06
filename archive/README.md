@@ -13,3 +13,4 @@
 | [証跡採録チェックリスト](./evidence-capture-checklist.md) | サーバー構築・運用ラボの採録計画 |
 | [現場経験とインフラ運用の比較資料](./career-bridge-reference.md) | 前職とインフラ運用の対応表 |
 | [ビジュアルショーケース](./showcase/README.md) ／ [今後の興味リスト](./roadmap/README.md) | 画面例と中長期の関心 |
+| [インフラ学習時期のつまずきログ](./LEARNINGS-infra.md) | Promtail の EOL、UFW、Docker、Ansible で詰まった記録 |
