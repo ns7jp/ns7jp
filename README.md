@@ -43,6 +43,7 @@
 - **経歴・希望業務**：[職務経歴書](./docs/resume.md) ／ [スキルシート](./docs/skill-sheet.md) ／ [希望する入口業務と今後の展望](./docs/target-roles.md)
 - **学習と検証の記録**：[学習の一次記録（つまずきログ）](./LEARNINGS.md) ／ [実習状況と次の確認](./docs/practice-status.md) ／ [代表実績と根拠（原画像付き Linux 3事例）](./docs/evidence/featured-evidence.md)
 - **追加の演習・テンプレート**：[一次対応ロールプレイ演習シート](./docs/helpdesk-roleplay-scenarios.md) ／ [補助トラックの実測証跡・独力再現テンプレート](./docs/evidence/README.md)
+- **資料一覧**：応募に関係する資料と、インフラ志望時の過去資料を分けた[資料一覧](./docs/README.md)があります。
 - **ポートフォリオサイト**：Linux 実習、Ansible 自動化、Python・PHP の訓練作品は[ポートフォリオサイト](https://ns7jp.github.io/)にもまとめています。
 
 <!-- markdownlint-disable-next-line MD033 -->
