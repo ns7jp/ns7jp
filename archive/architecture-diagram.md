@@ -48,12 +48,12 @@ EC2 2 台の本番想定（prod）は、一度も apply しないまま 2026-09-
 
 実装済みなのはコードのみで、実際に `terraform apply` した実績・実費は未収録。
 詳細な構成図とセキュリティ設定は
-[server 側のAWS設計](https://github.com/ns7jp/server/blob/main/docs/aws-architecture.md)
+[server 側のAWS設計](https://github.com/ns7jp/server/blob/main/archive/aws-architecture.md)
 を正本とする。
 
 複数 EC2 をまたぐ metrics / logs の一元化や、対象ホスト外からの外形監視は
 未実装の将来構想として
-[外部 probe / 中央 telemetry 設計](https://github.com/ns7jp/server/blob/main/docs/roadmap/external-probe-central-telemetry.md)
+[外部 probe / 中央 telemetry 設計](https://github.com/ns7jp/server/blob/main/archive/roadmap/external-probe-central-telemetry.md)
 に整理している。
 
 ---
@@ -84,7 +84,7 @@ Logs または中央 Loki の導入を先に証明する。
 
 - [改善設計の実装対応表](./server-monitor-improvements/README.md)
 - [server-monitor の検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
-- [外部 probe / 中央 telemetry 設計](https://github.com/ns7jp/server/blob/main/docs/roadmap/external-probe-central-telemetry.md)
+- [外部 probe / 中央 telemetry 設計](https://github.com/ns7jp/server/blob/main/archive/roadmap/external-probe-central-telemetry.md)
 - [server-monitor 改善計画 一覧](./server-monitor-improvements/README.md)（中長期テーマ 4 本は [ロードマップ](./roadmap/README.md) へ分離）
 - [ADR（アーキテクチャ決定記録）一覧](./adr/README.md)
 - [資格取得ロードマップ](./certifications/roadmap.md)

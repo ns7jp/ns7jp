@@ -20,7 +20,7 @@
 
 ## デモで伝えること
 
-初回の学習では、まず[主作品の最小起動ガイド](https://github.com/ns7jp/server/blob/main/docs/beginner-learning-guide.md)で起動・確認・終了を行います。以下は構築・監視を習得した後の発展デモです。口頭説明だけを練習する場合は[30 秒・3 分の説明練習](./portfolio-explanation.md)へ進んでください。
+初回の学習では、まず[主作品の最小起動ガイド](https://github.com/ns7jp/server/blob/main/archive/beginner-learning-guide.md)で起動・確認・終了を行います。以下は構築・監視を習得した後の発展デモです。口頭説明だけを練習する場合は[30 秒・3 分の説明練習](./portfolio-explanation.md)へ進んでください。
 
 「設計資料がある」だけでなく、同じ commit から次の流れを再現できることを示します。下の時間配分は事前構築済み環境を使った説明・収録の目安です。初回インストールや構築の所要時間、未実施のライブ実演を 3 分以内と保証するものではありません。
 
@@ -79,7 +79,7 @@ Slack 通知は実配信の証跡がまだないため、動画の必須条件�
 
 ### 対象の確認
 
-以下は旧 `ubuntu-practice01` の作業場所 `~/server-nginx-practice`、Compose 名 `nginx-practice` 向けの手順です。11/6 の実習ではこの作業場所は存在せず、既存の `server-monitor-lab` を使いました。次回は本人が接続先・作業場所・Compose 名を確認し、対象が一致する場合だけ下記を実行します。Hyper-V の表示名と VM 内のホスト名は一致するとは限りません。一致しなければ別の VM を推測で操作せず、[最小起動ガイド](https://github.com/ns7jp/server/blob/main/docs/beginner-learning-guide.md)を参照して対象環境の手順を確認します。
+以下は旧 `ubuntu-practice01` の作業場所 `~/server-nginx-practice`、Compose 名 `nginx-practice` 向けの手順です。11/6 の実習ではこの作業場所は存在せず、既存の `server-monitor-lab` を使いました。次回は本人が接続先・作業場所・Compose 名を確認し、対象が一致する場合だけ下記を実行します。Hyper-V の表示名と VM 内のホスト名は一致するとは限りません。一致しなければ別の VM を推測で操作せず、[最小起動ガイド](https://github.com/ns7jp/server/blob/main/archive/beginner-learning-guide.md)を参照して対象環境の手順を確認します。
 
 ```bash
 cd "$HOME/server-nginx-practice" || exit 1
@@ -144,7 +144,7 @@ docker compose -p nginx-practice ps --all app nginx
 
 正常・停止中・復旧後の実出力と、本人の説明がそろったら、その回で確認できた範囲を結果票へ記入します。AI が手順を案内した回は `ai-assisted`、本人が資料を参照して進めた回はその参照資料を記録します。AI が操作した場合は `ai-executed` とします。操作の成功と、本人の説明を確認できた範囲は別欄に残します。
 
-次回は目的・期待結果を本人が説明しながら再実行し、対象版と実出力を残します。監視・通知へ進む場合は、11/5 の本人実習で確認したローカル通知の範囲と、残る外部通知を区別し、[既存の実測計画](https://github.com/ns7jp/server/blob/main/docs/real-environment-validation-plan.md)で通知先と対象を決めます。この2サービスの練習は、監視全体・外部通知・自動復旧・新規 OS 構築・別 VM 復元を確認するものではありません。
+次回は目的・期待結果を本人が説明しながら再実行し、対象版と実出力を残します。監視・通知へ進む場合は、11/5 の本人実習で確認したローカル通知の範囲と、残る外部通知を区別し、[既存の実測計画](https://github.com/ns7jp/server/blob/main/archive/real-environment-validation-plan.md)で通知先と対象を決めます。この2サービスの練習は、監視全体・外部通知・自動復旧・新規 OS 構築・別 VM 復元を確認するものではありません。
 
 ## 関連ドキュメント
 

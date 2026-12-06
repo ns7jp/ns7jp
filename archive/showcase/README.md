@@ -125,14 +125,14 @@ Alertmanager → Slack Webhook の連携は実装済みだが、Webhook 秘密�
 ### 2.2 バジェット消費ペースによる通知（実装済み）
 
 閾値型だけでなく、目標消費のペースが速いときに知らせる通知も実装している。詳細は
-[SLO 設計](https://github.com/ns7jp/server/blob/main/docs/slo.md) を参照。
+[SLO 設計](https://github.com/ns7jp/server/blob/main/archive/slo.md) を参照。
 
 ---
 
 ## 3. SLO ダッシュボード
 
 Grafana に SLO ダッシュボードを実装済み（可用性達成率、エラーバジェット残量、
-レイテンシの推移を表示）。[2026-08-18 の実画面](https://ns7jp.github.io/media/demo-sources/grafana-slo_aab2fcc_20260818.png)を公開済みです。これはラボ起動後の限られた期間のデータで、長期稼働実績ではありません。詳細は [SLO 設計](https://github.com/ns7jp/server/blob/main/docs/slo.md) を参照。
+レイテンシの推移を表示）。[2026-08-18 の実画面](https://ns7jp.github.io/media/demo-sources/grafana-slo_aab2fcc_20260818.png)を公開済みです。これはラボ起動後の限られた期間のデータで、長期稼働実績ではありません。詳細は [SLO 設計](https://github.com/ns7jp/server/blob/main/archive/slo.md) を参照。
 
 ---
 
