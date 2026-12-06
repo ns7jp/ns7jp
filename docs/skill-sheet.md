@@ -1,6 +1,6 @@
 # スキルシート（SES 形式・要約） — 島田則幸
 
-社内ヘルプデスクの募集業務と照合できるよう、前職での仕事、研修、個人学習の内容をまとめています。[職務経歴書](./resume.md) ／ [実習と技術経験の詳細](../archive/resume-evidence.md)
+社内ヘルプデスクの募集業務と照合できるよう、前職での仕事、研修、個人学習の内容をまとめています。[職務経歴書](./resume.md)
 
 就業状況の本人確認: 2026-11-05
 
@@ -81,12 +81,12 @@ Hyper-V 上に Windows Server 2019 を ISO から導入し、社内研修の検�
 | Windows Server 2019 社内研修 | AD DS、DNS、GPO、NTFS、DHCP、IIS、SQL Server、PowerShell、MECM、Azure Migrate | [共有先の実効権限、DC の移行、各サービスの構築・検証](#windows-server-2019-の社内研修) |
 | Windows 個人学習 | Windows Server 2022、AD DS、DNS、GPO、WSUS、Windows Server バックアップ、PowerShell | 9月の構築・試験・復旧演習と、11月整理のクライアント連携・アクセス制御で使用 |
 | Linux 基本設定 | Ubuntu 24.04、AlmaLinux 9、OpenSSH、UFW、LVM、systemd-timesyncd、chrony | 固定 IP・SSH 鍵認証・時刻同期・自動更新等。chrony は Ansible で適用 |
-| コンテナ・監視 | Docker Compose、Nginx、Prometheus、Grafana、Loki、Alertmanager | 個人ラボの部分構成で数値とログを確認。AI の案内でアプリを停止し、同じ VM 内で障害通知を受け取り、手動復旧後に復旧通知を確認しました。[server-monitor の構成と試験結果](../archive/resume-evidence.md#個人プロジェクト-server-monitor) |
+| コンテナ・監視 | Docker Compose、Nginx、Prometheus、Grafana、Loki、Alertmanager | 個人ラボの部分構成で数値とログを確認。AI の案内でアプリを停止し、同じ VM 内で障害通知を受け取り、手動復旧後に復旧通知を確認しました。 |
 | 構成管理・版管理 | Ansible、Git | 基礎設定の適用・変更予測と、Git のブランチ・履歴・競合を練習。個人の Ubuntu VM で AI が示した Ansible の手順を実行し、同じ状態での再実行は変更0件、手動で変えたファイルは再実行で元の内容に戻ることを確認。[ファイル管理を自動化した実習](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-lab-base01-ansible-intro-practice.md) |
 | 職業訓練・学習作品 | Python、Flask、PHP、MySQL、HTML / CSS / JavaScript | 2025/10〜2026/01 の職業訓練で使用。Python の定型文管理アプリでは、保存した日本語の文面を UTF-8 と CP932 のファイルから読み込むテスト例を公開。作品のコード・テストの作成と修正に AI の支援を利用。[文字コード別の単体テスト](https://github.com/ns7jp/works/blob/main/tests/test_teikei_kanri.py) |
 
 - 設計書・手順書・試験仕様書は AI 支援で作成した学習用の文書です。設計工程の実務経験には数えていません。
-- **独力再現・説明は未確認**です。[AI 支援の範囲](./resume.md#4-b-ポートフォリオにおける-ai-支援の範囲)と[技術ごとの実施・未確認範囲](../archive/resume-evidence.md#技術ごとの経験範囲)を公開しています。
+- **独力再現・説明は未確認**です。[AI 支援の範囲](./resume.md#4-b-ポートフォリオにおける-ai-支援の範囲)を公開しています。
 - 仮想環境での実習日時・環境・判定は、[サーバー実習の検証記録](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)にあります。
 
 ## 参考：インフラ志望時の個人学習（2026年9月）
@@ -98,4 +98,4 @@ Hyper-V 上に Windows Server 2019 を ISO から導入し、社内研修の検�
 | 2026/09/01〜08・個人学習 | AD 構築、System State 復元、2台目 DC・複製、FSMO 奪取、WSUS 構築 | 構築・単体試験・障害／復旧演習 |
 | 2026/09/04〜15・個人学習 | Ubuntu 初期構築、LVM オンライン拡張、Docker 監視構成、Ansible・Git の練習 | 構築・単体試験・障害／復旧演習 |
 
-AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証は未完了です。WSUS は総合 **FAIL** で、修正後の通し再試験は未実施です。[結果と確認範囲](../archive/resume-evidence.md)
+AD の復元では翌日 SYSVOL 欠損が判明し、修正手順の実機検証は未完了です。WSUS は総合 **FAIL** で、修正後の通し再試験は未実施です。
