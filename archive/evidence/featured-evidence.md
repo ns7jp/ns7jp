@@ -70,7 +70,7 @@ Nginx の停止・手動復旧と再起動後の確認は、[実習状況と次�
 2026-10-31 に Codex が、リンク先24ファイルの存在と、上記3演習の画像計56枚の SHA-256 が保存済み一覧に一致することを確認しました。これは資料の整合確認です。
 原画像のハッシュはファイルの同一性を確かめるもので、操作主体・撮影日時・本人の理解を認証するものではありません。
 
-本人の次の予定と未実施の記入用紙は、[実習状況の採録計画](../../docs/practice-status.md#採録計画と記入用紙)をご覧ください。
+本人の次の予定と未実施の記入用紙は、[実習状況の採録計画](../../docs/practice-status.md#記入前の結果票)をご覧ください。
 
 [linux-record]: https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-09-08-lab-base01-initial-build.md
 [linux-images]: https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/screenshots/2026-09-07-08-lab-base01/README.md
