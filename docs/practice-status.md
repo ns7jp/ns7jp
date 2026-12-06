@@ -69,7 +69,7 @@
 
 ### 採録計画と記入用紙
 
-サーバー構築・運用ラボで今後確かめる項目は[技術実習の採録計画](./evidence-capture-checklist.md#サーバー構築運用ラボの残タスク)に、記入前の結果票は[初期構築の結果票（下書き）](https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)と[ライブデモの記録用紙](./evidence/templates/linux-live-demo.md)にまとめています。
+サーバー構築・運用ラボで今後確かめる項目は[技術実習の採録計画](../archive/evidence-capture-checklist.md#サーバー構築運用ラボの残タスク)に、記入前の結果票は[初期構築の結果票（下書き）](https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)と[ライブデモの記録用紙](./evidence/templates/linux-live-demo.md)にまとめています。
 
 ## 検証範囲の読み方
 

@@ -52,21 +52,21 @@
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="26-監視ツールの転用可能性prometheus--zabbix--jp1"></a>
 
-- **[Prometheus → Zabbix / JP1](./career-bridge-reference.md#26-監視ツールの転用可能性prometheus--zabbix--jp1)**：監視の概念対応表。Zabbix の補完演習は設計のみ・未実施、JP1 は概念の整理です。
+- **[Prometheus → Zabbix / JP1](../archive/career-bridge-reference.md#26-監視ツールの転用可能性prometheus--zabbix--jp1)**：監視の概念対応表。Zabbix の補完演習は設計のみ・未実施、JP1 は概念の整理です。
 
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="27-クラウド基盤の転用可能性aws--azure"></a>
 
-- **クラウドでの構築・移行**　社内研修では Azure Portal で仮想マシンを構築し、Azure Migrate でテスト移行を行いました。個人ラボの AWS は Terraform の `validate` / `fmt` までで、AWS と Azure を比較する補完演習は設計段階です。[社内研修の範囲](./skill-sheet.md#windows-server-2019-の社内研修) ／ [個人ラボの AWS・Azure 対応表](./career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)
+- **クラウドでの構築・移行**　社内研修では Azure Portal で仮想マシンを構築し、Azure Migrate でテスト移行を行いました。個人ラボの AWS は Terraform の `validate` / `fmt` までで、AWS と Azure を比較する補完演習は設計段階です。[社内研修の範囲](./skill-sheet.md#windows-server-2019-の社内研修) ／ [個人ラボの AWS・Azure 対応表](../archive/career-bridge-reference.md#27-クラウド基盤の転用可能性aws--azure)
 
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="28-現物スキルの転用物流現場--データセンター現地作業デスクワーク適応"></a>
 
-- **[物流現場 → データセンター](./career-bridge-reference.md#28-現物スキルの転用物流現場--データセンター現地作業デスクワーク適応)**：重量物取扱い・現物管理との接点。データセンター現地作業の実務・実習経験はありません。
+- **[物流現場 → データセンター](../archive/career-bridge-reference.md#28-現物スキルの転用物流現場--データセンター現地作業デスクワーク適応)**：重量物取扱い・現物管理との接点。データセンター現地作業の実務・実習経験はありません。
 
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="6-関連ドキュメント"></a>
 
 ## 関連ドキュメント
 
-[職歴・応募条件](./overview-for-recruiters.md) ／ [AI 支援の内訳](./ai-usage.md) ／ [実測の台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) ／ [設計・技術比較の詳細](./career-bridge-reference.md)
+[職歴・応募条件](./overview-for-recruiters.md) ／ [AI 支援の内訳](./ai-usage.md) ／ [実測の台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) ／ [設計・技術比較の詳細](../archive/career-bridge-reference.md)

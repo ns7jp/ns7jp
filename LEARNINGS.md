@@ -15,7 +15,7 @@
 - 対象は server-monitor の構築・運用、および資格学習で**実際にハマったこと**。
 - 「うまくいった成功談」より、**つまずきと、その後どうしたか**を優先して書く。
 - 採録した証跡（スクショ・ログ）があればリンクする。
-- 設計書の量ではなく、このログと[証跡](./docs/evidence-capture-checklist.md)を増やすことを現在の最優先にしています。トライアル就業中のつまずきも、機密・顧客情報に触れない範囲で随時追記します。
+- 設計書の量ではなく、このログと[証跡](./archive/evidence-capture-checklist.md)を増やすことを現在の最優先にしています。トライアル就業中のつまずきも、機密・顧客情報に触れない範囲で随時追記します。
 
 ---
 
@@ -36,9 +36,9 @@
 - **環境**: ローカル Linux + Docker Compose、ログ集約に Promtail を使用。
 - **症状**: ログ収集コンポーネントとして設計していた Promtail が **2026-03-02 に EOL** を迎えることが分かった。設計書・構成図・ADR は Promtail 前提で書いてあった。
 - **原因**: Promtail の開発終了に伴い、Grafana 公式の収集エージェントが **Grafana Alloy** に一本化された。採用を決めた時点で、保守状況と EOL 予定を確認していなかった。
-- **対処**: ログ収集を Promtail から **Alloy へ移行**し、構成と設計書（[01 ログ集約](./docs/server-monitor-improvements/01-loki-log-aggregation.md)）・[ADR-0003](./docs/adr/0003-loki-for-logs.md)・[アーキテクチャ図](./docs/architecture-diagram.md) を更新した。
+- **対処**: ログ収集を Promtail から **Alloy へ移行**し、構成と設計書（[01 ログ集約](./archive/server-monitor-improvements/01-loki-log-aggregation.md)）・[ADR-0003](./archive/adr/0003-loki-for-logs.md)・[アーキテクチャ図](./archive/architecture-diagram.md) を更新した。
 - **学び**: ソフトウェアの採用判断では、機能だけでなく**保守状況・EOL 予定を設計段階で確認する**こと。また、構成図・設計書・ADR の 3 か所に同じ前提が散らばっていたため修正の追跡が大変だった。以後、ADR に「見直しトリガー（EOL・メジャーバージョンアップ）」をあらかじめ書く運用にしている。
-- **関連**: [ADR-0003 Loki 採用](./docs/adr/0003-loki-for-logs.md) / [アーキテクチャ図](./docs/architecture-diagram.md)
+- **関連**: [ADR-0003 Loki 採用](./archive/adr/0003-loki-for-logs.md) / [アーキテクチャ図](./archive/architecture-diagram.md)
 
 ### 2026-08 UFW の allow と limit が同じ port を奪い合い、冪等性が壊れていた
 
@@ -55,7 +55,7 @@
 - **対処**: `common_ufw_limit_ssh`（既定 `true`）と `common_ufw_ssh_port`（既定 `22`）を追加し、**rate limit の対象 port を allow のループから `difference` で除外**した。「SSH は allow ではなく limit で開放する」という設計意図はそのまま維持している。あわせて `map('int')` で型を正規化した（従来は許可一覧に文字列 `'22'` が入っていると `22 in ...` が偽になり、limit が適用されない不整合があった）。振り分けは 6 パターンで実測して確認した。
 - **学び**: 文法が正しく、個々のタスクとして妥当であっても、それだけで設定が意図どおりに働いているとは言えない。今回は `ansible-lint` も `--syntax-check` も通過していたのに、**2 回適用して初めて矛盾が現れた**。しかも実害は「毎回 `changed` になる」ことにとどまらず、SSH の総当たり抑止が意図した状態で維持されないという、セキュリティ上の問題でもあった。**「設定の見た目」と「実際の状態」が一致していることを、どう担保するかを考える必要がある**と思う。今回それを捉えられたのは冪等性の確認だったが、静的検査だけでは届かない範囲があるという前提で検証手段を選ぶこと。
 - **証跡**: [Molecule フル実行記録 2026-08-17](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-17-molecule.md) ／ [修正 PR #53](https://github.com/ns7jp/server/pull/53)
-- **関連**: [02 Ansible 構成管理](./docs/server-monitor-improvements/02-ansible-automation.md) / [証跡採録チェックリスト](./docs/evidence-capture-checklist.md)
+- **関連**: [02 Ansible 構成管理](./archive/server-monitor-improvements/02-ansible-automation.md) / [証跡採録チェックリスト](./archive/evidence-capture-checklist.md)
 
 ### 2026-08 「コンテナだから動かせない」という自分の診断が誤りだった
 
@@ -71,7 +71,7 @@
 - **対処**: 全 scenario に `command: /lib/systemd/systemd` を追加した。あわせて、誤診に基づいて入れた `common_manage_services: false` の上書きを**取り消し**、chrony 起動と sshd 再起動を実際に検証する構成へ戻した。`docker_manage_service` のほうは、daemon 起動に入れ子のコンテナランタイム（storage driver / iptables）が必要で systemd だけでは足りないため据え置き、理由づけを正確な内容へ書き直した。
 - **学び**: 「環境の制約だ」と結論づけるのは、**同時に調査を打ち切る判断でもある**。今回はその判断が早すぎて、実際には `command` の指定漏れだった原因を、さらに 2 回の実行を挟むまで見落とした。打ち切っている間は、別々に見えた 3 件が 1 つの原因に由来していることにも気づけなかった。**どこまで確かめてからその判断をしてよいかが重要だ**と思う。「できない」と判断する前に、できるための前提条件が本当に揃っているかを確認すること。今回は `privileged` も cgroup も揃えておきながら、systemd を起動する指定だけが抜けていた。
 - **証跡**: [Molecule フル実行記録 2026-08-17](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-17-molecule.md) ／ [誤診した PR #52](https://github.com/ns7jp/server/pull/52) ／ [訂正した PR #54](https://github.com/ns7jp/server/pull/54)
-- **関連**: [02 Ansible 構成管理](./docs/server-monitor-improvements/02-ansible-automation.md)
+- **関連**: [02 Ansible 構成管理](./archive/server-monitor-improvements/02-ansible-automation.md)
 
 ### 2026-08 D-1 演習: `docker kill` が `restart: unless-stopped` を無効化していた
 
@@ -200,6 +200,6 @@
 
 ## 関連ドキュメント
 
-- [証跡採録チェックリスト](./docs/evidence-capture-checklist.md)
-- [改善設計の実装対応表](./docs/server-monitor-improvements/README.md)
-- [ADR 一覧](./docs/adr/README.md)
+- [証跡採録チェックリスト](./archive/evidence-capture-checklist.md)
+- [改善設計の実装対応表](./archive/server-monitor-improvements/README.md)
+- [ADR 一覧](./archive/adr/README.md)

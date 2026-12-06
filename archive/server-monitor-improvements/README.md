@@ -76,6 +76,6 @@
 
 - [ADR 一覧](../adr/README.md)
 - [アーキテクチャ図（現状 / 将来構想）](../architecture-diagram.md)
-- [資格取得ロードマップ](../certifications/roadmap.md)
+- [資格取得ロードマップ](../../docs/certifications/roadmap.md)
 - [今後の興味リスト](../roadmap/README.md)
-- [現場経験 ↔ インフラ運用 橋渡し](../career-bridge.md)
+- [現場経験 ↔ インフラ運用 橋渡し](../../docs/career-bridge.md)

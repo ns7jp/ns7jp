@@ -13,7 +13,7 @@
 
 | 検証 | 記録先 | 状態 |
 | --- | --- | --- |
-| server-monitor の Git SHA 指定変更・ロールバック CI | [2026-08-23 索引メモ](./2026-08-23-server-monitor-git-rollback-ci.md) | `PASS`（使い捨て runner） |
+| server-monitor の Git SHA 指定変更・ロールバック CI | [2026-08-23 索引メモ](../../archive/evidence/2026-08-23-server-monitor-git-rollback-ci.md) | `PASS`（使い捨て runner） |
 
 2026-09-01〜08 の Windows Server / AD / WSUS の記録は、主作品の [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md#主要な記録) にあります（AI の手順案内を受けて私が VM を操作した記録）。
 
@@ -43,7 +43,7 @@
 
 ## プロフィール掲載手順の動作確認
 
-[2026-10-31：デモ手順の確認](./2026-10-31-demo-procedure-check.md)では、Codex がクラウド環境で Nginx の停止・手動復旧、外形監視の 1→0→1、別途投入した合成アラートのローカル通知を確認しました。10 観点が PASS で、公開用のコマンド・出力・終了コード・ハッシュを添付しています。
+[2026-10-31：デモ手順の確認](../../archive/evidence/2026-10-31-demo-procedure-check.md)では、Codex がクラウド環境で Nginx の停止・手動復旧、外形監視の 1→0→1、別途投入した合成アラートのローカル通知を確認しました。10 観点が PASS で、公開用のコマンド・出力・終了コード・ハッシュを添付しています。
 
 これは本リポジトリのデモ手順を確認する補助記録です。本人の実演、本人の VM での運用、外部通知、別 VM 復元を完了した実績には加えません。
 

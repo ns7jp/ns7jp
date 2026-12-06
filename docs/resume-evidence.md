@@ -123,4 +123,4 @@ Windows Server 2019 の構築・共有権限の検証、ドメインコントロ
 | ネットワーク | 静的ルーティング / `ip_forward` / 802.1Q VLAN | △（[L2 / L3 ラボ](https://github.com/ns7jp/server/tree/main/labs/routing)として実装。[8/24 の B-4](https://github.com/ns7jp/server/blob/main/docs/drills/logs/2026-08-24-B-4.md) は AI 支援環境での実行で、私の実績には数えません。VLAN の 3 項目は、その環境の kernel が VLAN に対応しておらず未検証です。物理スイッチ・ケーブル・ポート VLAN は未着手） |
 | CI / セキュリティ | GitHub Actions / Trivy / pip-audit | ○（[PR #75 の 5 workflow が success](https://github.com/ns7jp/server/pull/75)。[PR #77 で Git SHA 指定の変更・ロールバック CI が success](https://github.com/ns7jp/server/actions/runs/32611251044)。Docker は runner に事前導入済み） |
 
-実装範囲と検証境界は [アーキテクチャ図](./architecture-diagram.md) を参照してください。
+実装範囲と検証境界は [アーキテクチャ図](../archive/architecture-diagram.md) を参照してください。

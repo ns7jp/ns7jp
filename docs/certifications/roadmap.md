@@ -184,7 +184,7 @@ gantt
 | 受験料目安 | USD 300 程度が目安（Cisco 公式の目安価格。為替レートにより日本円換算額は変動する）。あくまで目安であり、受験前に公式サイトで最新の受験料を確認する |
 | 試験改定 | 2026-05 に v2.0 が発表済み（現行 v1.1 の最終受験日 2027-02-02、v2.0 は 2027-02-03 開始）。着手時に「v1.1 で前倒し完了」か「v2.0 対応教材が揃うのを待つ」かを判断する（2026-07-12 見直し） |
 | 学習方法 | Cisco 公式教材 + Packet Tracer での仮想構築 |
-| ポートフォリオ連動 | [ネットワーク切り分け証跡](../evidence-capture-checklist.md)（dig / traceroute / tcpdump の一次メモ）を学習と並行して採録 |
+| ポートフォリオ連動 | [ネットワーク切り分け証跡](../../archive/evidence-capture-checklist.md)（dig / traceroute / tcpdump の一次メモ）を学習と並行して採録 |
 
 ### AWS Certified Solutions Architect - Associate (SAA)
 
@@ -194,7 +194,7 @@ gantt
 | 受験予定 | 2027 年後半 |
 | 受験料目安 | USD 150 程度が目安（為替レートにより日本円換算額は変動する）。あくまで目安であり、受験前に AWS 公式サイトで最新の受験料を確認する |
 | 学習方法 | AWS Skill Builder + 公式模擬試験 + AWS 無料利用枠での実機演習 |
-| ポートフォリオ連動 | server-monitor を AWS 上に Terraform で再構築（[計画](../server-monitor-improvements/03-terraform-aws.md)）。まずは [11 AWS基礎構築演習設計](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/11-aws-foundational-exercise-design.md)で VPC・EC2 1 台の最小構成の `apply`/`destroy` を経験してから着手する（設計のみ・未実施） |
+| ポートフォリオ連動 | server-monitor を AWS 上に Terraform で再構築（[計画](../../archive/server-monitor-improvements/03-terraform-aws.md)）。まずは [11 AWS基礎構築演習設計](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/11-aws-foundational-exercise-design.md)で VPC・EC2 1 台の最小構成の `apply`/`destroy` を経験してから着手する（設計のみ・未実施） |
 
 ---
 
@@ -208,7 +208,7 @@ gantt
 | AWS CloudOps Engineer - Associate（旧 SysOps Administrator / SOA。2025-09 に SOA-C03 へ改称） | AWS 運用が主業務になった場合 |
 | AZ-802（Windows Server Administrator Associate） | Windows Server / Active Directory 案件が主業務になった場合（AZ-800 / 801 は 2026-09-30 廃止。後継の AZ-802 は単一試験で費用も旧体系の約半分） |
 | ITIL 4 Foundation | 応募先・就業先が ITSM プロセスを重視する場合（団体受験・費用補助があれば優先度を上げる。用語の学習は先行して継続） |
-| CKAD / CKA | コンテナ基盤・Kubernetes を扱う部署に配属された場合（[今後の興味リスト](../roadmap/README.md) と連動） |
+| CKAD / CKA | コンテナ基盤・Kubernetes を扱う部署に配属された場合（[今後の興味リスト](../../archive/roadmap/README.md) と連動） |
 
 ---
 
@@ -246,6 +246,6 @@ CCNA 以降は、着手時に同じ形式で Issue を作成します。
 ## 関連ドキュメント
 
 - [サーバー構築エンジニア学習プラン](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/README.md)（資格が担当しない「手を動かす側」の 24 週カリキュラム）
-- [サーバー監視ラボ：改善設計の実装対応表](../server-monitor-improvements/README.md)
-- [アーキテクチャ図（実装済み構成 / 検証境界）](../architecture-diagram.md)
-- [証跡採録チェックリスト](../evidence-capture-checklist.md)
+- [サーバー監視ラボ：改善設計の実装対応表](../../archive/server-monitor-improvements/README.md)
+- [アーキテクチャ図（実装済み構成 / 検証境界）](../../archive/architecture-diagram.md)
+- [証跡採録チェックリスト](../../archive/evidence-capture-checklist.md)
