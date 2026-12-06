@@ -51,10 +51,12 @@
 
 | 検証 | 記録先 | 状態 |
 | --- | --- | --- |
+| 社内ヘルプデスク向け Windows クライアント切り分け（AI なし独力再現） | `YYYY-MM-DD-helpdesk-windows-independent-check.md` | `NOT RUN` |
 | Windows Server 評価版 / AD DS 公開再現ラボ（上の 9 月の記録とは別に、このテンプレートで行う再現） | `YYYY-MM-DD-windows-ad-lab.md` | `NOT RUN` |
 
 ## テンプレート
 
+- [社内ヘルプデスク一次対応：Windows クライアント切り分け独力確認](./templates/helpdesk-windows-independent-check.md)
 - [Windows / AD 公開再現ラボ](./templates/windows-ad-lab.md)
 - [Linux ライブデモ：本人の操作・判断・参照資料・終了コード](./templates/linux-live-demo.md)
 
