@@ -8,7 +8,7 @@
 
 **社内ヘルプデスク・IT サポートの一次対応を志望しています。** 製造・物流を中心に約15年働きました。倉庫では商品を探す時間や在庫不足への対応時間を1週間記録して上長に示し、出庫の多い商品を入口近くに置く案を棚1列で試しました。在庫不足をハンディ端末で知らせる機能もIT担当に依頼しました。この要望は改修費用が課題となり、先送りになりました。[物流現場での改善とIT担当への依頼](./business-improvement/picking-improvement.md)
 
-前職の派遣先では、自動販売機を仕様書に沿って操作し、期待した動作と違うときに不具合を報告しました。Windows Server 2019 の社内研修でも、共有フォルダーを使えるグループを設定し、利用者をそのグループから外すとアクセスが拒否されることを確かめました。個人の仮想環境では、AIの案内を受けて部署異動を試し、同じ利用者でサインインし直して、新部署の資料が読めることと、旧部署の共有先を直接開くと拒否されることを確認しました。[自動販売機の動作試験](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/skills-reference.md#pcit基礎) ／ [部署異動の個人実習](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証)
+前職の派遣先では、自動販売機を仕様書に沿って操作し、期待した動作と違うときに不具合を報告しました。Windows Server 2019 の社内研修でも、共有フォルダーを使えるグループを設定し、利用者をそのグループから外すとアクセスが拒否されることを確かめました。個人の仮想環境では、AIの案内を受けて部署異動を試し、同じ利用者でサインインし直して、新部署の資料が読めることと、旧部署の共有先を直接開くと拒否されることを確認しました。[自動販売機の動作試験](https://github.com/ns7jp/learning-notes/blob/main/learning-docs/skills-reference.md#pcit基礎) ／ [部署異動の個人実習](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証)
 
 ヘルプデスクの実務は未経験です。アクセスに関する問い合わせでは、誰が、どの資料を、どの画面から開こうとして、何が表示されたかを聞き取ります。利用者の業務への影響と期限を添えて権限担当者に引き継ぎ、対応後は必要な資料を開けたかをご本人に確認したいです。[一次対応の模擬チケット](./helpdesk-intake.md)
 
@@ -71,7 +71,7 @@ Hyper-V に CentOS Stream 8 を導入して固定 IP を設定し、Apache で�
 | 業務との接点 | これまでに取り組んだこと |
 | --- | --- |
 | 利用者への案内・手順の改善 | 前職で新人向けの場所マップと作業チェックリストを作成。動線と補充ルールも見直し、自分の作業時間を1日約1時間短縮しました。[業務改善の記録](./business-improvement/picking-improvement.md) |
-| 仕様に沿った動作確認・不具合報告 | 前職の派遣先で自動販売機の動作試験を担当し、仕様書に沿って操作し、不具合を報告しました。アプリのテストでも、期待した動作と実際の結果を伝える仕事に活かしたいです。[前職での動作試験の記載](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/skills-reference.md#pcit基礎) |
+| 仕様に沿った動作確認・不具合報告 | 前職の派遣先で自動販売機の動作試験を担当し、仕様書に沿って操作し、不具合を報告しました。アプリのテストでも、期待した動作と実際の結果を伝える仕事に活かしたいです。[前職での動作試験の記載](https://github.com/ns7jp/learning-notes/blob/main/learning-docs/skills-reference.md#pcit基礎) |
 | 問い合わせの記録・引き継ぎ | 共有フォルダが開けないという架空の相談をもとに、利用者の期限、同僚がアクセスできたこと、権限担当への確認依頼を書き分けました。AI の支援で作成した[チケットの記入例](./helpdesk-intake.md)です。 |
 | Windows のアクセス確認 | 個人の仮想環境で、AI の案内に沿って検証用アカウントの部署を変更。再サインイン後、新部署のファイルが読め、旧部署の共有先への直接アクセスが拒否されることを確認しました。[部署異動の検証](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証) |
 | Web サイトに接続できない場合の確認 | 11月6日の個人実習では、AI の案内で Web の入口を停止・再開し、同じ入口から HTTP 200 が返り、確認コマンドも正常終了したことを復旧の根拠にしました。11月20日の机上演習では、AI の測定結果を読み、アプリ内部には応答があり入口経由では失敗しているので、次は入口の Nginx を確かめたいと答えました。[操作したときの記録と、測定結果を読んだときの本人回答](./practice-status.md#社内サイトが開けないときの確認) |
@@ -108,7 +108,7 @@ Linux・Windows Server の構築と監視の演習では、設定、試験結果
 
 ## 7. ポートフォリオ
 
-- **ヘルプデスクの対応例**　共有フォルダの模擬チケットのほか、PC の動作が遅い場合やネットワークに接続できない場合の聞き取りと案内を掲載しています。[問い合わせと対応ログの記入例](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/support-scenarios.md)
+- **ヘルプデスクの対応例**　共有フォルダの模擬チケットのほか、PC の動作が遅い場合やネットワークに接続できない場合の聞き取りと案内を掲載しています。[問い合わせと対応ログの記入例](https://github.com/ns7jp/learning-notes/blob/main/learning-docs/support-scenarios.md)
 - **個人プロジェクト server-monitor**　個人ラボでは AI の案内で Web の入口を停止・再開し、それぞれの状態で同じ URL への応答を確かめました。GitHub Actions で監視ラボを一時環境に配備した自動試験では、23項目が合格しました。[Linux・Windows の検証記録](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md)
 - **職業訓練の開発作品**　Python の定型文管理アプリには、問い合わせの受付文を保存し、コピーして貼り付ける操作確認手順があります。作品のコードやテストの作成・修正に AI の支援を利用しています。[定型文の操作確認手順](https://github.com/ns7jp/works/blob/main/docs/demo-flow.md#定型文管理アプリ) ／ [Python・PHP 等の6作品](https://github.com/ns7jp/works)
 

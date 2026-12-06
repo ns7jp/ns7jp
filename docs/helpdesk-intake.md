@@ -57,4 +57,4 @@ AI の支援で作成した模擬チケットです。以下の会話・時刻�
 
 個人の仮想環境では、AI の案内を受けて部署異動を試しました。異動直後は旧部署のドライブが画面に残っていました。同じ利用者でサインインし直し、新部署のファイルを読めること、旧部署の共有先を直接指定すると拒否されることを確かめました。[部署異動の検証結果](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-11-10-kvm-ad-client-access-gpo.md#部署異動の検証)
 
-PC の動作が遅い、ネットワークにつながらないといった相談にも、架空の問い合わせを使った記入例があります。[問い合わせと対応ログの記入例](https://github.com/ns7jp/ns7jp.github.io/blob/main/learning-docs/support-scenarios.md)
+PC の動作が遅い、ネットワークにつながらないといった相談にも、架空の問い合わせを使った記入例があります。[問い合わせと対応ログの記入例](https://github.com/ns7jp/learning-notes/blob/main/learning-docs/support-scenarios.md)

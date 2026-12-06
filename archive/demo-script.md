@@ -2,7 +2,7 @@
 
 > **現在の公開状態**
 >
-> 2026-08-22 時点で、[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/demo.html)を公開しています。これは実操作の連続録画ではなく、2026-08-18・19 に保存した実測スクリーンショットと D-1 復旧ログを時系列で再構成した映像です。
+> 2026-08-22 時点で、[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)を公開しています。これは実操作の連続録画ではなく、2026-08-18・19 に保存した実測スクリーンショットと D-1 復旧ログを時系列で再構成した映像です。
 
 最終更新: 2026-11-13（11/5〜6 の既存の本人操作・説明の記録への案内を追加。独力実演の完了とは扱いません）
 
@@ -11,7 +11,7 @@
 | 項目 | 状態 | 確認先 |
 | --- | --- | --- |
 | 実測結果 | 公開済み | [検証証跡台帳](https://github.com/ns7jp/server/blob/main/docs/evidence/README.md) |
-| 実測証跡リプレイ | **公開済み** | [字幕・文字起こし・一次記録付きデモページ](https://ns7jp.github.io/demo.html) |
+| 実測証跡リプレイ | **公開済み** | [字幕・文字起こし・一次記録付きデモページ](https://ns7jp.github.io/learning-notes/demo.html) |
 | 自動デモ | 実装済み・実行結果は E2E 証跡で確認 | [`scripts/demo/run-demo.sh`](https://github.com/ns7jp/server/blob/main/scripts/demo/run-demo.sh) |
 | 一気通貫の構成検証 | 実装済み・PR #75 で 23/23 ID PASS | [`scripts/e2e/run-full-stack.sh`](https://github.com/ns7jp/server/blob/main/scripts/e2e/run-full-stack.sh) / [実測記録](https://github.com/ns7jp/server/blob/4a292026b569dd1a522c0f2913b4ad40aeccebe7/docs/evidence/2026-08-22-full-stack-e2e.md#pr-75-hardening後の再検証) |
 | 実操作の連続録画 | **未公開** | E2E を実行した端末 cast は GitHub Actions artifact として保存 |

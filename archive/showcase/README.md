@@ -6,7 +6,7 @@
 >
 > - **実機キャプチャ**：実際に動作している画面やログのみ掲載します
 > - **テキストモックアップ部分**：設計済みの内容を ASCII で先行表示しています
-> - **公開済みキャプチャ**：[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/demo.html)から、2026-08-18・19 の元スクリーンショットと復旧ログを確認できます
+> - **公開済みキャプチャ**：[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)から、2026-08-18・19 の元スクリーンショットと復旧ログを確認できます
 > - **今後のキャプチャ**：Slack 実配信、D-2、AWS、独立した引き渡し対象ホストなど、未実測項目を実行できた場合だけ追加します
 >
 > 「実物（既に動いているもの）」「設計サンプル」「未実装の計画」を **混同せず提示する** ことを意識しています。
@@ -15,7 +15,7 @@
 
 ## デモ（証跡リプレイ公開済み）
 
-[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/demo.html)では、2026-08-18・19 に保存したサービス起動結果、Grafana 画面、D-1 復旧ログを時系列で確認できます。実操作の連続録画ではないことを、映像内とページ上に明記しています。ライブ実行の流れは [デモ案内](../demo-script.md) に分離しています。
+[2 分 15 秒の実測証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)では、2026-08-18・19 に保存したサービス起動結果、Grafana 画面、D-1 復旧ログを時系列で確認できます。実操作の連続録画ではないことを、映像内とページ上に明記しています。ライブ実行の流れは [デモ案内](../demo-script.md) に分離しています。
 
 | 区分 | 内容 | 状態 |
 | --- | --- | --- |
@@ -32,8 +32,8 @@
 | 区分 | 内容 | 状態 | 証跡 |
 | --- | --- | --- | --- |
 | 実機（**Linux(WSL2)**） | Server Monitor UI | 掲載済み（2026-08-18 起動、2026-08-19 差し替え） | [server-monitor screenshot](https://github.com/ns7jp/server/blob/main/docs/screenshot.png) ／ [実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) |
-| 実機 | Grafana 統合監視 dashboard（実データ表示） | 実測・公開済み | [公開画像](https://ns7jp.github.io/media/demo-sources/grafana-server-monitor_aab2fcc_20260818.png) ／ [実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) |
-| 実機 | Grafana SLO dashboard（実データ表示） | 実測・公開済み | [公開画像](https://ns7jp.github.io/media/demo-sources/grafana-slo_aab2fcc_20260818.png) ／ [実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) |
+| 実機 | Grafana 統合監視 dashboard（実データ表示） | 実測・公開済み | [公開画像](https://ns7jp.github.io/learning-notes/media/demo-sources/grafana-server-monitor_aab2fcc_20260818.png) ／ [実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) |
+| 実機 | Grafana SLO dashboard（実データ表示） | 実測・公開済み | [公開画像](https://ns7jp.github.io/learning-notes/media/demo-sources/grafana-slo_aab2fcc_20260818.png) ／ [実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md) |
 | 自動実測（使い捨て Ubuntu 24.04） | Full-stack E2E | **23/23 PASS**。`site.yml` 2 回目 `changed=0`、計 11 containers、Docker API proxy の GET 成功・POST 拒否・Loki log 到達、network / UFW、3 volumes の backup / restore、D-1 RTO 1 秒を確認 | [PR #75 実行記録](https://github.com/ns7jp/server/blob/4a292026b569dd1a522c0f2913b4ad40aeccebe7/docs/evidence/2026-08-22-full-stack-e2e.md#pr-75-hardening後の再検証) |
 | 自動実測（local webhook） | Alertmanager 通知経路 | FIRING / RESOLVED を実測済み。**Slack 実配信ではない** | [PR #75 実行記録](https://github.com/ns7jp/server/blob/4a292026b569dd1a522c0f2913b4ad40aeccebe7/docs/evidence/2026-08-22-full-stack-e2e.md#pr-75-hardening後の再検証) |
 | 実機予定 | Alertmanager / Slack 通知 | 設定は実装済み。**実配信は未採録** | `server/docs/evidence/` |
@@ -44,7 +44,7 @@
 ![Server Monitor Dashboard（Linux(WSL2) 上での実行画面、2026-08-18）](https://raw.githubusercontent.com/ns7jp/server/main/docs/screenshot.png)
 
 > **この画像について**: 上の画面は **Linux(WSL2) 上で実際に起動して撮影したもの**（[実行記録](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-18-local-observability.md)）。
-> Grafana Infrastructure / SLO の元スクリーンショットは、上表と[証跡リプレイ](https://ns7jp.github.io/demo.html)から確認できます。本ページの ASCII 表示は、架空の実績ではなく画面構成を短時間で説明する補助図として残しています。
+> Grafana Infrastructure / SLO の元スクリーンショットは、上表と[証跡リプレイ](https://ns7jp.github.io/learning-notes/demo.html)から確認できます。本ページの ASCII 表示は、架空の実績ではなく画面構成を短時間で説明する補助図として残しています。
 
 採録時は秘密値、公開 IP、AWS account ID、個人名をマスクし、対象 commit と
 実行日時を必ず併記します。
@@ -88,7 +88,7 @@
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-**実画像**：[2026-08-18 の Grafana Infrastructure 画面](https://ns7jp.github.io/media/demo-sources/grafana-server-monitor_aab2fcc_20260818.png)を公開済み。上記 ASCII はレイアウト説明用です。
+**実画像**：[2026-08-18 の Grafana Infrastructure 画面](https://ns7jp.github.io/learning-notes/media/demo-sources/grafana-server-monitor_aab2fcc_20260818.png)を公開済み。上記 ASCII はレイアウト説明用です。
 
 ### 1.2 将来構想（v2.0）
 
@@ -132,7 +132,7 @@ Alertmanager → Slack Webhook の連携は実装済みだが、Webhook 秘密�
 ## 3. SLO ダッシュボード
 
 Grafana に SLO ダッシュボードを実装済み（可用性達成率、エラーバジェット残量、
-レイテンシの推移を表示）。[2026-08-18 の実画面](https://ns7jp.github.io/media/demo-sources/grafana-slo_aab2fcc_20260818.png)を公開済みです。これはラボ起動後の限られた期間のデータで、長期稼働実績ではありません。詳細は [SLO 設計](https://github.com/ns7jp/server/blob/main/archive/slo.md) を参照。
+レイテンシの推移を表示）。[2026-08-18 の実画面](https://ns7jp.github.io/learning-notes/media/demo-sources/grafana-slo_aab2fcc_20260818.png)を公開済みです。これはラボ起動後の限られた期間のデータで、長期稼働実績ではありません。詳細は [SLO 設計](https://github.com/ns7jp/server/blob/main/archive/slo.md) を参照。
 
 ---
 
