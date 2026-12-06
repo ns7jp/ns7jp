@@ -3,19 +3,37 @@
 <!-- markdownlint-disable-next-line MD033 -->
 <a id="社内ヘルプデスク応募向けの表示案"></a>
 
-## 社内ヘルプデスクを入口にしたエンジニア志望の表示案
+## 社内ヘルプデスクを入口にしたエンジニア志望の表示案（2026-12-06 整理）
 
-2026年11月20日に公開欄を確認しました。現在のBioと両リポジトリの説明は、社内ヘルプデスク・ITサポート志望を紹介しています。プロフィール本文で扱う運用・自動化・開発の進路も伝える場合は、次の文面を使えます。
+プロフィール README や採用担当者向け資料は社内ヘルプデスク一次対応志望へ統一済みですが、GitHub の画面設定（Bio・リポジトリ About 欄・ピン留め順・Topics）は Web UI 側での手動反映が必要です。以下をそのまま反映すると、検索結果やプロフィール画面の第一印象を現在の志望職種と揃えられます。
 
-| 設定欄 | 掲載案 |
-| --- | --- |
-| アカウントのBio | 社内ヘルプデスク・ITサポート志望。利用者対応からインフラ運用・業務自動化・アプリ開発へ。製造・物流で約15年。Windows・Linuxの個人実習、Python・PHPの職業訓練作品を公開。ITパスポートを含む4資格を取得。 |
-| プロフィールリポジトリの説明 | 社内ヘルプデスクからインフラ運用・自動化・アプリ開発へ。問い合わせの模擬チケット、Windows・Linuxの個人実習、Python・PHPの職業訓練作品を紹介します。 |
-| ポートフォリオサイトのリポジトリの説明 | 社内ヘルプデスクを入口にITエンジニアを目指すポートフォリオ。一次対応の例から、インフラ運用・自動化の実習、Python・PHPの訓練作品まで紹介します。 |
+### 1. コピペ用テキスト（Bio・About 欄）
 
-この3件はGitHub連携の編集権限が足りず、反映は保留です。Bioはプロフィールの編集画面、リポジトリの説明はそれぞれの「About」欄から設定できます。[プロフィールの編集](https://github.com/settings/profile)
+| 設定欄 | 掲載案 | 反映先 |
+| --- | --- | --- |
+| アカウントの Bio | 社内ヘルプデスク・ITサポート志望｜製造・物流15年の台帳照合・手順改善と Windows / Linux 実習・一次対応記録を公開｜ITパスポート・Python・PHP（4資格取得） | [プロフィール編集](https://github.com/settings/profile) |
+| `ns7jp` の About（Description） | 社内ヘルプデスク・ITサポート志望｜一次対応の模擬相談、前職の業務改善・台帳照合、Windows / Linux 実習記録と職務経歴 | `ns7jp/ns7jp` の About 歯車アイコン |
+| `ns7jp.github.io` の About（Description） | 社内ヘルプデスクを入口にITエンジニアを目指すポートフォリオサイト。一次対応例、Windows・Linux実習、Python・PHPの訓練作品を掲載 | `ns7jp/ns7jp.github.io` の About 歯車アイコン |
+| `server` の About（Description） | Windows AD 権限確認・Ubuntu 構築・監視・手動復旧の個人学習ラボ（実施範囲・証跡付き） | `ns7jp/server` の About 歯車アイコン |
 
-以前確認したピン留め順は `server`、`ns7jp`、`ns7jp.github.io`、`design`、`shell`、`network` でした。プロフィールとサイトから本人の操作記録と訓練作品を直接参照できます。
+### 2. ピン留めする順番の推奨案
+
+旧設定で確認された順序は `server → ns7jp → ns7jp.github.io → design → shell → network` でした。参考資料化した副作品（`design` / `shell` / `network`）はピンから外し、社内ヘルプデスク応募向けに以下の 3〜4 件へ絞る構成を推奨します。
+
+1. `ns7jp` — プロフィール README、一次対応例、職務経歴・スキルシートの入口
+2. `ns7jp.github.io` — 採用担当者向けのブラウザ閲覧用ポートフォリオサイト
+3. `server` — Windows AD 権限確認・Linux 構築・監視・復旧の技術実習記録
+4. `works`（任意） — 職業訓練での Python 定型文管理アプリ・PHP 掲示板
+
+### 3. Web UI 反映チェックリスト
+
+- [ ] アカウントの Bio を社内ヘルプデスク志望文面へ更新した
+- [ ] `ns7jp`・`ns7jp.github.io`・`server` の About（Description）を更新した
+- [ ] ピン留めを `ns7jp → ns7jp.github.io → server`（任意で `works`）へ整理した
+- [ ] `ns7jp` の Topics に `it-support` / `helpdesk` / `windows-server` / `active-directory` / `portfolio` が含まれていることを確認した
+- [ ] ログアウト状態（シークレットウィンドウ）で `https://github.com/ns7jp` を開き、第一印象が社内ヘルプデスク志望として一貫していることを確認した
+
+（注：2026年11月20日時点でも GitHub API 側の編集権限不足により上記3件の反映は保留でした。反映が完了したら、実施日と確認結果をここへ追記します。）
 
 ## 2026-09-17 の設定記録
 
