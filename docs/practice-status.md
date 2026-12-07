@@ -65,8 +65,6 @@
 
 次は、AI の案内を使わずに本人だけで小さな作業を行い、その結果を記録します。手順を開く前に最初に確かめることとその理由を書き、得られた結果と次の判断を続けます。
 
-クラウド向けには [AWS の EC2 1台の採録手順](https://github.com/ns7jp/aws/blob/main/evidence/level02/README.md)を用意しています。費用上限と終了時刻を決めてから実施します。
-
 ### 記入前の結果票
 
 記入前の結果票は[初期構築の結果票（下書き）](https://github.com/ns7jp/server/blob/1f6d4cc1e16e8180c2f562b3aa2c4591af64ce77/docs/evidence/2026-10-25-independent-rerun-ubuntu-initial-build.md)にまとめています。
