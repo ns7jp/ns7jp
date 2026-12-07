@@ -26,7 +26,7 @@
 
 ### 最小構成を試したら、自分の結果で話す
 
-主作品の[初回実習](https://github.com/ns7jp/server/blob/main/docs/beginner-learning-guide.md)を行ったら、次の四つを**自分の記録**で埋めます。出力がない部分は「未実施」と話します。
+主作品の[初回実習](https://github.com/ns7jp/server/blob/main/archive/beginner-learning-guide.md)を行ったら、次の四つを**自分の記録**で埋めます。出力がない部分は「未実施」と話します。
 
 ```text
 目的：今回は【何を確かめたかったか】を確認しました。
@@ -84,7 +84,7 @@
 
 ## 3. 自分の操作記録を一つ作る
 
-最初の課題は、主作品の[初心者向け学習ガイド](https://github.com/ns7jp/server/blob/main/docs/beginner-learning-guide.md)から、今の段階に合う操作を一つ選ぶことです。前提確認から始め、app と Nginx の最小構成を動かします。環境がない場合は、先に[開始前診断](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/00-start-here.md)へ進みます。下記は記入用であり、実行結果ではありません。
+最初の課題は、主作品の[初心者向け学習ガイド](https://github.com/ns7jp/server/blob/main/archive/beginner-learning-guide.md)から、今の段階に合う操作を一つ選ぶことです。前提確認から始め、app と Nginx の最小構成を動かします。環境がない場合は、先に[開始前診断](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/00-start-here.md)へ進みます。下記は記入用であり、実行結果ではありません。
 
 ```text
 題名: 【何を確認したか】
@@ -171,7 +171,7 @@
 
 これは学習を進めるための自己確認です。読了だけで実機の構築・復旧や、採用での評価が保証されるものではありません。教材が初心者に再現できるかを確認した場合は、別途[第三者再現テスト記録](https://github.com/ns7jp/learning/blob/main/docs/learning-plan/beginner-usability-test.md)へ残します。
 
-次は[主作品の初心者向け学習ガイド](https://github.com/ns7jp/server/blob/main/docs/beginner-learning-guide.md)で操作を一つ進め、記録を使って 30 秒と 3 分の説明を更新します。最小構成を確認できたら、[一本道ラーニングパス](https://github.com/ns7jp/server/blob/main/docs/learning-path.md)で監視・自動化・復旧へ範囲を広げます。
+次は[主作品の初心者向け学習ガイド](https://github.com/ns7jp/server/blob/main/archive/beginner-learning-guide.md)で操作を一つ進め、記録を使って 30 秒と 3 分の説明を更新します。最小構成を確認できたら、[一本道ラーニングパス](https://github.com/ns7jp/server/blob/main/archive/learning-path.md)で監視・自動化・復旧へ範囲を広げます。
 
 ## 7. 最近の実測を使って判断を説明する
 
@@ -225,7 +225,7 @@
 
 **2026-09-28 追補**：旧環境が残っていないため、元ログを使う再試験は `BLOCKED` です。9 月 28 日時点では、[サーバーラボの採録計画](./evidence-capture-checklist.md#サーバー構築運用ラボの残タスク)にある、新しい VM での Ubuntu 初期構築の独力再現を次の課題としました。Codex による新ラボの構築を、その本人実績へ置き換えません。以下の元ログ照合手順は、対象が現存する場合だけ使います。
 
-1. [独力再現ガイド](https://github.com/ns7jp/server/blob/main/docs/independent-rerun-guide.md)と[記録テンプレート](https://github.com/ns7jp/server/blob/main/docs/evidence/templates/independent-rerun.md)を開き、使う資料・対象・予想する結果を実施前に書く。
+1. [独力再現ガイド](https://github.com/ns7jp/server/blob/main/archive/independent-rerun-guide.md)と[記録テンプレート](https://github.com/ns7jp/server/blob/main/docs/evidence/templates/independent-rerun.md)を開き、使う資料・対象・予想する結果を実施前に書く。
 2. 元ログと照合用一覧が存在する専用の学習環境で行う。対象がない、場所が分からない場合はそこで止まり、前提不足を記録する。完了に合わせてログを作り直さない。
 3. 手順書・`man`・公式資料を参照して、対象ディレクトリ、コマンドとその理由を自分で選ぶ。開始・終了時刻、全出力、途中の仮説を保存する。途中で AI に相談した場合は、その範囲を記録して「AI 不使用」としない。
 4. 件数・各ファイルの結果・終了コードを読み合わせる。「どのディレクトリのファイルを比べたか」「一覧自体の真正性まで確認できるか」を自分の言葉で説明する。

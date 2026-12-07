@@ -16,9 +16,9 @@
 
 | 対象 | 実装と確認範囲 |
 | --- | --- |
-| 構築の自動化 | Linux の監視構成を Ansible の6ロール（common、docker、nginx、app、monitoring、backup）で配備します。パッケージ管理は apt／dnf、ファイアウォールは UFW／firewalld を OS 系統に応じて切り替えます。GitHub Actions は Ubuntu コンテナに common、docker、nginx、monitoring の4ロールを適用し、Molecule で再適用時の変更0件と設定結果を確認しました。[配備コード](https://github.com/ns7jp/server/blob/main/ansible/playbooks/site.yml) ／ [OS ごとの構成](https://github.com/ns7jp/server/blob/main/docs/project-reference.md) ／ [4ロールの試験](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-17-molecule.md) |
-| 数値・ログ・サービス品質 | Prometheus が node-exporter から Linux の数値を収集し、Alloy が送るログを Loki に保存して Grafana から参照します。ログの保存期間は30日に設定。ラボの品質目標（SLO）は、30日間の可用性99.5%、28日のうち99%の時間で応答時間の95パーセンタイルが500ミリ秒未満、障害から通知到達まで2分以内です。長期間の達成状況は未測定です。[監視構成](https://github.com/ns7jp/server/blob/main/docs/architecture.md) ／ [ログ保存設定](https://github.com/ns7jp/server/blob/main/deploy/loki/loki-config.yml) ／ [品質目標と測定範囲](https://github.com/ns7jp/server/blob/main/docs/slo.md) |
-| アクセス制御 | 画面と JSON API には Basic 認証、監視値を返す `/metrics` には専用の Bearer トークンを使います。生存確認用の `/healthz` は認証なしで状態だけを返します。アプリコンテナは一般ユーザーで動かし、ログ収集用の Docker API プロキシは対象 API の GET／HEAD だけを許可する設定です。CI では GET 成功と POST 拒否を確認しました。[セキュリティ設計と確認項目](https://github.com/ns7jp/server/blob/main/docs/security.md) |
+| 構築の自動化 | Linux の監視構成を Ansible の6ロール（common、docker、nginx、app、monitoring、backup）で配備します。パッケージ管理は apt／dnf、ファイアウォールは UFW／firewalld を OS 系統に応じて切り替えます。GitHub Actions は Ubuntu コンテナに common、docker、nginx、monitoring の4ロールを適用し、Molecule で再適用時の変更0件と設定結果を確認しました。[配備コード](https://github.com/ns7jp/server/blob/main/ansible/playbooks/site.yml) ／ [OS ごとの構成](https://github.com/ns7jp/server/blob/main/archive/project-reference.md) ／ [4ロールの試験](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-08-17-molecule.md) |
+| 数値・ログ・サービス品質 | Prometheus が node-exporter から Linux の数値を収集し、Alloy が送るログを Loki に保存して Grafana から参照します。ログの保存期間は30日に設定。ラボの品質目標（SLO）は、30日間の可用性99.5%、28日のうち99%の時間で応答時間の95パーセンタイルが500ミリ秒未満、障害から通知到達まで2分以内です。長期間の達成状況は未測定です。[監視構成](https://github.com/ns7jp/server/blob/main/docs/architecture.md) ／ [ログ保存設定](https://github.com/ns7jp/server/blob/main/deploy/loki/loki-config.yml) ／ [品質目標と測定範囲](https://github.com/ns7jp/server/blob/main/archive/slo.md) |
+| アクセス制御 | 画面と JSON API には Basic 認証、監視値を返す `/metrics` には専用の Bearer トークンを使います。生存確認用の `/healthz` は認証なしで状態だけを返します。アプリコンテナは一般ユーザーで動かし、ログ収集用の Docker API プロキシは対象 API の GET／HEAD だけを許可する設定です。CI では GET 成功と POST 拒否を確認しました。[セキュリティ設計と確認項目](https://github.com/ns7jp/server/blob/main/archive/security.md) |
 
 ### 過去の CI・WSL2・AI 支援環境の記録
 
@@ -66,7 +66,7 @@ Hyper-V で Windows Server 評価版の AD DS を構築した際、クライア�
 | [9/3〜4：DC の停止と FSMO 役割の奪取](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-04-ad-fsmo-seize.md) | [dc01 の計画停止中](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-03-ad-dc-outage-drill.md)も dc02 単独で DNS・LDAP・Kerberos が続き、復帰後は強制再同期を含めて 18 分 31 秒で完全に収束。次に dc01 を失った想定で、dc02 で FSMO 役割 3 つを奪取し、`ntdsutil` で dc01 の情報を削除 |
 | [9/7〜8：WSUS の構築](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-07-wsus-build-validation.md) | `wsus-01` をドメインに参加させて WSUS（更新プログラムの配信サーバー）を構築。必須 28 項目中 26 PASS・1 FAIL・1 期待結果未達で、総合判定は FAIL。翌日、[残った 2 件の原因調査](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-08-wsus-sit04-sit06-root-cause.md)を行い、手順書を修正。分類・製品が 0 件になった操作は未特定で、通し再試験は未実施 |
 
-障害・課題 15 件の対処は[作業結果・引き渡し報告](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-02-work-result-SM-AD-001.md)に、設計書・手順書・試験仕様書は [AD 構築案件パック](https://github.com/ns7jp/server/tree/main/docs/build-package-ad)と [WSUS 構築案件パック](https://github.com/ns7jp/server/tree/main/docs/build-package-wsus)にあります。この9月の環境では、組織の DNS、実クライアント PC を含むドメイン環境、中央 Prometheus からの収集（BLOCKED）、24 / 72 時間の連続稼働、サイト間複製、電源断からの復旧、WSUS の通し再試験は確認していません。
+障害・課題 15 件の対処は[作業結果・引き渡し報告](https://github.com/ns7jp/server/blob/main/docs/evidence/2026-09-02-work-result-SM-AD-001.md)に、設計書・手順書・試験仕様書は [AD 構築案件パック](https://github.com/ns7jp/server/tree/main/archive/build-package-ad)と [WSUS 構築案件パック](https://github.com/ns7jp/server/tree/main/archive/build-package-wsus)にあります。この9月の環境では、組織の DNS、実クライアント PC を含むドメイン環境、中央 Prometheus からの収集（BLOCKED）、24 / 72 時間の連続稼働、サイト間複製、電源断からの復旧、WSUS の通し再試験は確認していません。
 
 ## Linux の VM で確認したこと（2026-09-04〜10-31）
 
